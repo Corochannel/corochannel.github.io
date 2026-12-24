@@ -1953,16 +1953,23 @@
           <div class="section-bar"></div>
         </div>
 
-        <div class="cyber-card reveal" style="padding: 28px; text-align: center;">
-          <p style="color: var(--text-sub); line-height: 1.8; margin-bottom: 20px;">
-            実際のモデルを、ブラウザ上で動かしてみられます。<br>
-            マウスのドラッグ、またはスマホでのタッチで視線が動きます。ピンチで拡大縮小もできます。<br>
-            左上の「操作ロック」を押すと、動きを止められます。
-          </p>
-          <a href="live2d/" class="btn btn-cyan" target="_blank" rel="noopener">
-            <span>プレビューを開く</span>
-          </a>
+        <div class="cyber-card reveal" style="padding: 0; overflow: hidden;">
+          <div style="position: relative; aspect-ratio: 16 / 9; background: #000;">
+            <video src="after.mp4" autoplay loop muted playsinline preload="auto" aria-hidden="true"
+                   style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;"></video>
+            <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(0, 0, 0, 0.25);">
+              <a href="live2d/" class="btn btn-cyan" target="_blank" rel="noopener">
+                <span>プレビューを開く</span>
+              </a>
+            </div>
+          </div>
         </div>
+
+        <p style="margin-top: 14px; font-size: 0.8rem; color: var(--text-sub); line-height: 1.8; text-align: center;">
+          実際のモデルを、ブラウザ上で動かしてみられます。<br>
+          マウスのドラッグ、またはスマホでのタッチで視線が動きます。ピンチで拡大縮小もできます。<br>
+          左上の「操作ロック」を押すと、動きを止められます。
+        </p>
       </div>
     </section>
 
