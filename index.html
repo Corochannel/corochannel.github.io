@@ -779,29 +779,33 @@
       display: block;
     }
 
+    /* ビフォー・アフターのラベル（画像の上・外側に配置） */
+    .compare-header-badges {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
     .compare-badge {
-      position: absolute;
-      top: 14px;
-      z-index: 6;
+      display: inline-flex;
+      align-items: center;
       padding: 5px 12px;
       border-radius: 8px;
       font-family: 'Orbitron', sans-serif;
       font-size: 0.7rem;
       font-weight: 700;
       letter-spacing: 0.08em;
-      backdrop-filter: blur(8px);
-      pointer-events: none;
     }
 
     .compare-badge.before {
-      left: 14px;
       background: rgba(5, 7, 18, 0.82);
       border: 1px solid rgba(255, 255, 255, 0.35);
       color: #e2e8f0;
     }
 
     .compare-badge.after {
-      right: 14px;
       background: rgba(0, 243, 255, 0.16);
       border: 1px solid var(--cyan);
       color: var(--cyan);
@@ -1089,7 +1093,7 @@
     .work-thumb {
       position: relative;
       width: 100%;
-      aspect-ratio: 16 / 10;
+      aspect-ratio: 16 / 9;
       background: #0a1026;
       overflow: hidden;
     }
@@ -1818,39 +1822,6 @@
       color: #ffffff;
     }
 
-    .modal-media {
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      background: #04060f;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-
-    .modal-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
-
-    .modal-content {
-      padding: 24px 26px 28px;
-    }
-
-    .modal-tag {
-      display: inline-block;
-      padding: 4px 12px;
-      border-radius: 7px;
-      background: rgba(0, 243, 255, 0.14);
-      border: 1px solid rgba(0, 243, 255, 0.45);
-      color: var(--cyan);
-      font-family: 'Orbitron', sans-serif;
-      font-size: 0.72rem;
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-
     .modal-title {
       font-size: 1.45rem;
       font-weight: 900;
@@ -1927,9 +1898,10 @@
 
       <nav class="desktop-nav" aria-label="メインナビゲーション">
         <a href="#profile" class="nav-link">PROFILE</a>
+        <a href="#commission" class="nav-link">PLANS</a>
         <a href="#live2d-demo" class="nav-link">LIVE2D DEMO</a>
+        <a href="#workflow" class="nav-link">FLOW</a>
         <a href="#gallery" class="nav-link">GALLERY</a>
-        <a href="#commission" class="nav-link">COMMISSION</a>
         <a href="#links" class="nav-link nav-link-cta">LINKS</a>
       </nav>
 
@@ -1947,9 +1919,10 @@
   <!-- スマホ用ドロップダウンメニュー -->
   <div id="mobile-menu" class="mobile-menu">
     <a href="#profile" class="mobile-nav-link">PROFILE <span>プロフィール</span></a>
+    <a href="#commission" class="mobile-nav-link">PLANS <span>料金プラン</span></a>
     <a href="#live2d-demo" class="mobile-nav-link">LIVE2D DEMO <span>1枚絵→Live2D比較</span></a>
+    <a href="#workflow" class="mobile-nav-link">FLOW <span>納品までの流れ</span></a>
     <a href="#gallery" class="mobile-nav-link">GALLERY <span>作品ギャラリー</span></a>
-    <a href="#commission" class="mobile-nav-link">COMMISSION <span>ご依頼・料金プラン</span></a>
     <a href="#links" class="mobile-nav-link">LINKS <span>リンク・お問い合わせ</span></a>
   </div>
 
@@ -1978,8 +1951,7 @@
 
             <!-- ▼ サイトタイトル -->
             <h1 class="hero-title">
-              <span class="text-glow-cyan">ころちゃんねる。</span><br>
-              <span class="gradient-text">ポートフォリオ</span>
+              <span class="text-glow-cyan">ころちゃんねる。</span>
             </h1>
 
             <!-- ▼ キャッチコピー（後から自由に編集できます） -->
@@ -1988,26 +1960,17 @@
               VTuber向けLive2Dモデリング・パーツ分け・配信クリエイティブを通じて、あなたの「動かしたい」を形にします。
             </p>
 
-            <!-- ▼ 得意分野タグ（追加・編集可能） -->
-            <div class="hero-tags">
-              <span class="skill-tag">#Live2Dモデリング</span>
-              <span class="skill-tag pink">#VTube Studio対応</span>
-              <span class="skill-tag purple">#パーツ分け対応</span>
-              <span class="skill-tag">#VTuberモデル制作</span>
-              <span class="skill-tag pink">#配信クリエイター</span>
-            </div>
-
             <div class="hero-actions">
-              <a href="#gallery" class="btn btn-cyan">
-                <span>作品ギャラリーを見る</span>
-                <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
-                </svg>
-              </a>
               <a href="#commission" class="btn btn-pink">
                 <span>ご依頼・料金プラン</span>
                 <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                </svg>
+              </a>
+              <a href="#gallery" class="btn btn-cyan">
+                <span>作品ギャラリーを見る</span>
+                <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
                 </svg>
               </a>
             </div>
@@ -2065,188 +2028,12 @@
     </section>
 
     <!-- ======================================================================
-         4.5 「1枚絵 → Live2D」ビフォー・アフター比較セクション (LIVE2D DEMO)
-         ====================================================================== -->
-    <section id="live2d-demo">
-      <div class="container">
-        <div class="section-header reveal">
-          <p class="section-eyebrow">01 // LIVE2D DEMO</p>
-          <h2 class="section-title">1枚絵 → Live2D ビフォー・アフター</h2>
-          <div class="section-bar"></div>
-        </div>
-
-        <div class="demo-grid">
-          <!-- 左：ドラッグ＆タッチ対応の比較スライダー -->
-          <div class="cyber-card compare-card reveal cyber-flash">
-            <div id="compare-stage" class="compare-stage" aria-label="1枚絵とLive2Dパーツ分けの比較スライダー">
-              <!-- BEFORE：1枚絵 (PNG) -->
-              <div class="compare-layer">
-                <img id="compare-before-img" src="images/before.png" alt="1枚絵 (PNG) の状態" draggable="false">
-                <div id="compare-before-svg" class="compare-svg-fallback"></div>
-              </div>
-              <!-- AFTER：Live2D 動作動画（またはパーツ分け＆メッシュ画像） -->
-              <div id="compare-after-layer" class="compare-layer compare-after-layer">
-                <video id="compare-after-video" autoplay loop muted playsinline style="display:none;"></video>
-                <img id="compare-after-img" alt="Live2D パーツ分け＆メッシュの状態" draggable="false">
-                <div id="compare-after-svg" class="compare-svg-fallback"></div>
-
-                <!-- Live2D風の青いポリゴンメッシュ・パーツ分割枠・物理ボーンHUD -->
-                <div id="live2d-hud-overlay" class="live2d-hud-overlay">
-                  <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                      <pattern id="meshPattern" width="36" height="36" patternUnits="userSpaceOnUse">
-                        <path d="M0 36 L18 0 L36 36 Z M0 0 L36 0" fill="none" stroke="rgba(0,243,255,0.28)" stroke-width="0.8"/>
-                      </pattern>
-                    </defs>
-                    <!-- 全体メッシュ -->
-                    <rect width="800" height="500" fill="url(#meshPattern)" opacity="0.65"/>
-                    <!-- 顔・頭部バウンディング枠 -->
-                    <rect x="275" y="75" width="250" height="235" rx="14" fill="rgba(0,243,255,0.06)" stroke="#00f3ff" stroke-width="1.6" stroke-dasharray="8 4"/>
-                    <text x="285" y="96" fill="#00f3ff" font-family="Orbitron, sans-serif" font-size="11" font-weight="700">PART: FACE_HEAD [X/Y/Z]</text>
-                    <!-- 前髪・横髪パーツ枠 -->
-                    <path d="M265 110 Q400 45 535 110 L555 280 Q400 245 245 280 Z" fill="none" stroke="#ff2a85" stroke-width="1.5" stroke-dasharray="5 4"/>
-                    <text x="545" y="130" fill="#ff2a85" font-family="Orbitron, sans-serif" font-size="10" font-weight="700">HAIR_PHYSICS</text>
-                    <!-- 瞳トラッキング枠 -->
-                    <rect x="315" y="165" width="60" height="38" rx="6" fill="rgba(0,243,255,0.12)" stroke="#00f3ff" stroke-width="1.5"/>
-                    <rect x="425" y="165" width="60" height="38" rx="6" fill="rgba(0,243,255,0.12)" stroke="#00f3ff" stroke-width="1.5"/>
-                    <text x="315" y="158" fill="#00f3ff" font-family="Orbitron, sans-serif" font-size="9">EYE_L / BLINK</text>
-                    <text x="425" y="158" fill="#00f3ff" font-family="Orbitron, sans-serif" font-size="9">EYE_R / BLINK</text>
-                    <!-- 口パク枠 -->
-                    <rect x="372" y="232" width="56" height="28" rx="6" fill="rgba(255,42,133,0.14)" stroke="#ff2a85" stroke-width="1.4"/>
-                    <text x="366" y="274" fill="#ff2a85" font-family="Orbitron, sans-serif" font-size="9">MOUTH_AIUEO</text>
-                    <!-- 衣装・アクセ揺れ枠 -->
-                    <rect x="230" y="325" width="340" height="145" rx="14" fill="rgba(157,78,221,0.08)" stroke="#c77dff" stroke-width="1.5" stroke-dasharray="6 4"/>
-                    <text x="244" y="348" fill="#d8a7ff" font-family="Orbitron, sans-serif" font-size="11" font-weight="700">PART: COSTUME &amp; ACCESSORY</text>
-                    <!-- 物理演算ボーンライン -->
-                    <g stroke="#10ffb0" stroke-width="2" fill="#10ffb0">
-                      <line x1="255" y1="150" x2="235" y2="230"/>
-                      <line x1="235" y1="230" x2="225" y2="305"/>
-                      <circle cx="255" cy="150" r="4"/>
-                      <circle cx="235" cy="230" r="3.5"/>
-                      <circle cx="225" cy="305" r="3"/>
-                      <line x1="545" y1="150" x2="565" y2="230"/>
-                      <line x1="565" y1="230" x2="575" y2="305"/>
-                      <circle cx="545" cy="150" r="4"/>
-                      <circle cx="565" cy="230" r="3.5"/>
-                      <circle cx="575" cy="305" r="3"/>
-                    </g>
-                  </svg>
-                </div>
-              </div>
-
-              <!-- ラベル -->
-              <span class="compare-badge before">BEFORE // 1枚絵 (PNG)</span>
-              <span id="compare-after-badge" class="compare-badge after">AFTER // Live2D パーツ分け＆メッシュ</span>
-
-              <!-- 中央ディバイダー＆ハンドル -->
-              <div id="compare-divider" class="compare-divider"></div>
-              <div id="compare-handle" class="compare-handle">◀ ▶</div>
-            </div>
-
-            <!-- 下部スライダーバー（スマホでも細かく操作可能） -->
-            <div class="compare-range-wrap">
-              <span class="compare-range-label">1枚絵</span>
-              <input type="range" id="compare-range" class="compare-range" min="0" max="100" value="50" aria-label="比較位置スライダー">
-              <span class="compare-range-label" style="color:var(--cyan);">Live2D</span>
-            </div>
-
-            <!-- 動画読み込み時のみ表示されるミニ操作バー -->
-            <div id="compare-video-tools" class="compare-video-tools">
-              <button type="button" id="compare-video-play-btn" class="compare-mini-btn">PAUSE VIDEO</button>
-              <button type="button" id="compare-hud-toggle-btn" class="compare-mini-btn">MESH HUD: OFF</button>
-            </div>
-          </div>
-
-          <!-- 右：パーツ分け・物理演算ポイント解説 -->
-          <div class="cyber-card demo-points-panel reveal cyber-flash">
-            <div>
-              <h3 class="demo-panel-title">PNG 1枚からでも動かせる理由</h3>
-              <p class="demo-panel-sub">
-                レイヤーが統合された1枚絵（PNG）でも、丁寧にパーツ分け＆裏側の描き足しを行い、VTube Studioで自然に動くLive2Dモデルへ仕上げます。
-              </p>
-            </div>
-
-            <div class="demo-point-list">
-              <div class="demo-point-item">
-                <div class="demo-point-head">
-                  <span>瞳・瞬き・視線移動</span>
-                  <span class="demo-point-code">EYE TRACKING</span>
-                </div>
-                <p class="demo-point-desc">まつ毛・白目・ハイライトを分離し、笑顔目や左右独立ウインクも自然に表現。</p>
-              </div>
-
-              <div class="demo-point-item pink">
-                <div class="demo-point-head">
-                  <span>毛束の物理揺れ</span>
-                  <span class="demo-point-code">HAIR PHYSICS</span>
-                </div>
-                <p class="demo-point-desc">前髪・横髪・後ろ髪を毛束ごとに分割し、頭の動きに合わせてふわっと揺れる物理演算を設定。</p>
-              </div>
-
-              <div class="demo-point-item">
-                <div class="demo-point-head">
-                  <span>口パク・あいうえお</span>
-                  <span class="demo-point-code">LIP SYNC</span>
-                </div>
-                <p class="demo-point-desc">雑談配信で滑らかに話せるリップシンクや、笑ったときの八重歯・舌の表現にも対応。</p>
-              </div>
-
-              <div class="demo-point-item pink">
-                <div class="demo-point-head">
-                  <span>衣装・アクセ揺れ</span>
-                  <span class="demo-point-code">COSTUME RIG</span>
-                </div>
-                <p class="demo-point-desc">リボンやアクセサリー、ジャケットの揺れまで立体的に連動させます。</p>
-              </div>
-            </div>
-
-            <a href="#commission" class="btn btn-cyan" style="width:100%; padding:12px 18px; font-size:0.86rem;">
-              <span>対応プラン・料金を見る</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         5. 作品ギャラリー・横スクロールスライダー (GALLERY)
-         ====================================================================== -->
-    <section id="gallery" class="gallery-section">
-      <div class="container">
-        <div class="section-header reveal">
-          <p class="section-eyebrow">02 // GALLERY SHOWCASE</p>
-          <h2 class="section-title">作品ギャラリー</h2>
-          <div class="section-bar"></div>
-        </div>
-
-        <div class="gallery-controls reveal">
-          <div class="gallery-hint">
-            <span style="color:var(--cyan);">●</span>
-            <span>カードをクリックで拡大表示 ／ ドラッグや矢印でも操作できます</span>
-          </div>
-          <div class="gallery-btns">
-            <button type="button" id="slider-prev" class="ctrl-btn" aria-label="前の作品へ">&lt; PREV</button>
-            <button type="button" id="slider-toggle" class="ctrl-btn" aria-label="自動再生の切り替え">PAUSE</button>
-            <button type="button" id="slider-next" class="ctrl-btn" aria-label="次の作品へ">NEXT &gt;</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- 横スクロール＆自動で流れるスライダー -->
-      <div id="slider-viewport" class="slider-viewport reveal">
-        <div id="slider-track" class="slider-track">
-          <!-- JavaScriptで worksData から途切れないループトラックを自動生成します -->
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         6. ご依頼・料金プラン (COMMISSION)
+         5. ご依頼・料金プラン (COMMISSION & PLANS)
          ====================================================================== -->
     <section id="commission">
       <div class="container">
         <div class="section-header reveal">
-          <p class="section-eyebrow">03 // COMMISSION &amp; PLANS</p>
+          <p class="section-eyebrow">01 // COMMISSION &amp; PLANS</p>
           <h2 class="section-title">ご依頼・料金プラン</h2>
           <div class="section-bar"></div>
         </div>
@@ -2337,7 +2124,7 @@
         </div>
 
         <!-- 有料オプション＆納品物 -->
-        <div class="info-two-col">
+        <div class="info-two-col" style="margin-bottom:0;">
           <div class="cyber-card info-box reveal">
             <h4 class="info-box-title">▸ 有料オプションについて</h4>
             <p>
@@ -2356,12 +2143,165 @@
             </p>
           </div>
         </div>
+      </div>
+    </section>
 
-        <!-- 納品までの流れ（5ステップ） -->
-        <h3 class="sub-heading reveal">
-          <span class="en">WORKFLOW //</span>
-          <span>納品までの流れ</span>
-        </h3>
+    <!-- ======================================================================
+         6. 「1枚絵 → Live2D」ビフォー・アフター比較セクション (LIVE2D DEMO)
+         ====================================================================== -->
+    <section id="live2d-demo">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-eyebrow">02 // LIVE2D DEMO</p>
+          <h2 class="section-title">1枚絵 → Live2D ビフォー・アフター</h2>
+          <div class="section-bar"></div>
+        </div>
+
+        <div class="demo-grid">
+          <!-- 左：ドラッグ＆タッチ対応の比較スライダー -->
+          <div class="cyber-card compare-card reveal cyber-flash">
+            <!-- ラベル（画像に重ならないよう上部の外側へ配置） -->
+            <div class="compare-header-badges">
+              <span class="compare-badge before">BEFORE // 1枚絵 (PNG)</span>
+              <span id="compare-after-badge" class="compare-badge after">AFTER // Live2D パーツ分け＆メッシュ</span>
+            </div>
+
+            <div id="compare-stage" class="compare-stage" aria-label="1枚絵とLive2Dパーツ分けの比較スライダー">
+              <!-- BEFORE：1枚絵 (PNG) -->
+              <div class="compare-layer">
+                <img id="compare-before-img" src="images/before.png" alt="1枚絵 (PNG) の状態" draggable="false">
+                <div id="compare-before-svg" class="compare-svg-fallback"></div>
+              </div>
+              <!-- AFTER：Live2D 動作動画（またはパーツ分け＆メッシュ画像） -->
+              <div id="compare-after-layer" class="compare-layer compare-after-layer">
+                <video id="compare-after-video" autoplay loop muted playsinline style="display:none;"></video>
+                <img id="compare-after-img" alt="Live2D パーツ分け＆メッシュの状態" draggable="false">
+                <div id="compare-after-svg" class="compare-svg-fallback"></div>
+
+                <!-- Live2D風の青いポリゴンメッシュ・パーツ分割枠・物理ボーンHUD -->
+                <div id="live2d-hud-overlay" class="live2d-hud-overlay">
+                  <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <pattern id="meshPattern" width="36" height="36" patternUnits="userSpaceOnUse">
+                        <path d="M0 36 L18 0 L36 36 Z M0 0 L36 0" fill="none" stroke="rgba(0,243,255,0.28)" stroke-width="0.8"/>
+                      </pattern>
+                    </defs>
+                    <!-- 全体メッシュ -->
+                    <rect width="800" height="500" fill="url(#meshPattern)" opacity="0.65"/>
+                    <!-- 顔・頭部バウンディング枠 -->
+                    <rect x="275" y="75" width="250" height="235" rx="14" fill="rgba(0,243,255,0.06)" stroke="#00f3ff" stroke-width="1.6" stroke-dasharray="8 4"/>
+                    <text x="285" y="96" fill="#00f3ff" font-family="Orbitron, sans-serif" font-size="11" font-weight="700">PART: FACE_HEAD [X/Y/Z]</text>
+                    <!-- 前髪・横髪パーツ枠 -->
+                    <path d="M265 110 Q400 45 535 110 L555 280 Q400 245 245 280 Z" fill="none" stroke="#ff2a85" stroke-width="1.5" stroke-dasharray="5 4"/>
+                    <text x="545" y="130" fill="#ff2a85" font-family="Orbitron, sans-serif" font-size="10" font-weight="700">HAIR_PHYSICS</text>
+                    <!-- 瞳トラッキング枠 -->
+                    <rect x="315" y="165" width="60" height="38" rx="6" fill="rgba(0,243,255,0.12)" stroke="#00f3ff" stroke-width="1.5"/>
+                    <rect x="425" y="165" width="60" height="38" rx="6" fill="rgba(0,243,255,0.12)" stroke="#00f3ff" stroke-width="1.5"/>
+                    <text x="315" y="158" fill="#00f3ff" font-family="Orbitron, sans-serif" font-size="9">EYE_L / BLINK</text>
+                    <text x="425" y="158" fill="#00f3ff" font-family="Orbitron, sans-serif" font-size="9">EYE_R / BLINK</text>
+                    <!-- 口パク枠 -->
+                    <rect x="372" y="232" width="56" height="28" rx="6" fill="rgba(255,42,133,0.14)" stroke="#ff2a85" stroke-width="1.4"/>
+                    <text x="366" y="274" fill="#ff2a85" font-family="Orbitron, sans-serif" font-size="9">MOUTH_AIUEO</text>
+                    <!-- 衣装・アクセ揺れ枠 -->
+                    <rect x="230" y="325" width="340" height="145" rx="14" fill="rgba(157,78,221,0.08)" stroke="#c77dff" stroke-width="1.5" stroke-dasharray="6 4"/>
+                    <text x="244" y="348" fill="#d8a7ff" font-family="Orbitron, sans-serif" font-size="11" font-weight="700">PART: COSTUME &amp; ACCESSORY</text>
+                    <!-- 物理演算ボーンライン -->
+                    <g stroke="#10ffb0" stroke-width="2" fill="#10ffb0">
+                      <line x1="255" y1="150" x2="235" y2="230"/>
+                      <line x1="235" y1="230" x2="225" y2="305"/>
+                      <circle cx="255" cy="150" r="4"/>
+                      <circle cx="235" cy="230" r="3.5"/>
+                      <circle cx="225" cy="305" r="3"/>
+                      <line x1="545" y1="150" x2="565" y2="230"/>
+                      <line x1="565" y1="230" x2="575" y2="305"/>
+                      <circle cx="545" cy="150" r="4"/>
+                      <circle cx="565" cy="230" r="3.5"/>
+                      <circle cx="575" cy="305" r="3"/>
+                    </g>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- 中央ディバイダー＆ハンドル -->
+              <div id="compare-divider" class="compare-divider"></div>
+              <div id="compare-handle" class="compare-handle">◀ ▶</div>
+            </div>
+
+            <!-- 下部スライダーバー（スマホでも細かく操作可能） -->
+            <div class="compare-range-wrap">
+              <span class="compare-range-label">1枚絵</span>
+              <input type="range" id="compare-range" class="compare-range" min="0" max="100" value="50" aria-label="比較位置スライダー">
+              <span class="compare-range-label" style="color:var(--cyan);">Live2D</span>
+            </div>
+
+            <!-- 動画読み込み時のみ表示されるミニ操作バー -->
+            <div id="compare-video-tools" class="compare-video-tools">
+              <button type="button" id="compare-video-play-btn" class="compare-mini-btn">PAUSE VIDEO</button>
+              <button type="button" id="compare-hud-toggle-btn" class="compare-mini-btn">MESH HUD: OFF</button>
+            </div>
+          </div>
+
+          <!-- 右：パーツ分け・物理演算ポイント解説 -->
+          <div class="cyber-card demo-points-panel reveal cyber-flash">
+            <div>
+              <h3 class="demo-panel-title">PNG 1枚からでも動かせる理由</h3>
+              <p class="demo-panel-sub">
+                レイヤーが統合された1枚絵（PNG）でも、丁寧にパーツ分け＆裏側の描き足しを行い、VTube Studioで自然に動くLive2Dモデルへ仕上げます。
+              </p>
+            </div>
+
+            <div class="demo-point-list">
+              <div class="demo-point-item">
+                <div class="demo-point-head">
+                  <span>瞳・瞬き・視線移動</span>
+                  <span class="demo-point-code">EYE TRACKING</span>
+                </div>
+                <p class="demo-point-desc">まつ毛・白目・ハイライトを分離し、笑顔目や左右独立ウインクも自然に表現。</p>
+              </div>
+
+              <div class="demo-point-item pink">
+                <div class="demo-point-head">
+                  <span>毛束の物理揺れ</span>
+                  <span class="demo-point-code">HAIR PHYSICS</span>
+                </div>
+                <p class="demo-point-desc">前髪・横髪・後ろ髪を毛束ごとに分割し、頭の動きに合わせてふわっと揺れる物理演算を設定。</p>
+              </div>
+
+              <div class="demo-point-item">
+                <div class="demo-point-head">
+                  <span>口パク・あいうえお</span>
+                  <span class="demo-point-code">LIP SYNC</span>
+                </div>
+                <p class="demo-point-desc">雑談配信で滑らかに話せるリップシンクや、笑ったときの八重歯・舌の表現にも対応。</p>
+              </div>
+
+              <div class="demo-point-item pink">
+                <div class="demo-point-head">
+                  <span>衣装・アクセ揺れ</span>
+                  <span class="demo-point-code">COSTUME RIG</span>
+                </div>
+                <p class="demo-point-desc">リボンやアクセサリー、ジャケットの揺れまで立体的に連動させます。</p>
+              </div>
+            </div>
+
+            <a href="#workflow" class="btn btn-cyan" style="width:100%; padding:12px 18px; font-size:0.86rem;">
+              <span>納品までの流れを見る</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         7. 納品までの流れ・ご相談時のお願い (WORKFLOW)
+         ====================================================================== -->
+    <section id="workflow">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-eyebrow">03 // WORKFLOW</p>
+          <h2 class="section-title">納品までの流れ</h2>
+          <div class="section-bar"></div>
+        </div>
 
         <div class="steps-grid">
           <div class="cyber-card step-card reveal cyber-flash">
@@ -2433,12 +2373,44 @@
     </section>
 
     <!-- ======================================================================
-         7. リンク集 (LINKS)
+         8. 作品ギャラリー・横スクロールスライダー (GALLERY)
+         ====================================================================== -->
+    <section id="gallery" class="gallery-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-eyebrow">04 // GALLERY SHOWCASE</p>
+          <h2 class="section-title">作品ギャラリー</h2>
+          <div class="section-bar"></div>
+        </div>
+
+        <div class="gallery-controls reveal">
+          <div class="gallery-hint">
+            <span style="color:var(--cyan);">●</span>
+            <span>カードをクリックで拡大表示 ／ ドラッグや矢印でも操作できます</span>
+          </div>
+          <div class="gallery-btns">
+            <button type="button" id="slider-prev" class="ctrl-btn" aria-label="前の作品へ">&lt; PREV</button>
+            <button type="button" id="slider-toggle" class="ctrl-btn" aria-label="自動再生の切り替え">PAUSE</button>
+            <button type="button" id="slider-next" class="ctrl-btn" aria-label="次の作品へ">NEXT &gt;</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 横スクロール＆自動で流れるスライダー -->
+      <div id="slider-viewport" class="slider-viewport reveal">
+        <div id="slider-track" class="slider-track">
+          <!-- JavaScriptで worksData から途切れないループトラックを自動生成します -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         9. リンク集 (LINKS)
          ====================================================================== -->
     <section id="links">
       <div class="container">
         <div class="section-header reveal">
-          <p class="section-eyebrow">04 // LINKS &amp; CONTACT</p>
+          <p class="section-eyebrow">05 // LINKS &amp; CONTACT</p>
           <h2 class="section-title">リンク集</h2>
           <div class="section-bar"></div>
         </div>
