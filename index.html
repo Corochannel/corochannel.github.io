@@ -2287,7 +2287,7 @@
             <div id="compare-stage" class="compare-stage" aria-label="1枚絵とLive2Dパーツ分けの比較スライダー">
               <!-- BEFORE：1枚絵 (PNG) -->
               <div class="compare-layer">
-                <img id="compare-before-img" alt="1枚絵 (PNG) の状態" draggable="false">
+                <img id="compare-before-img" src="images/before.png" alt="1枚絵 (PNG) の状態" draggable="false">
                 <div id="compare-before-svg" class="compare-svg-fallback"></div>
               </div>
               <!-- AFTER：Live2D 動作動画（またはパーツ分け＆メッシュ画像） -->
@@ -3015,10 +3015,22 @@
        * ※ まだファイルをアップロードしていない場合は自動でフォールバック表示されます。
        */
       const LIVE2D_DEMO_CONFIG = {
-        beforeImage: 'images/before.png',
+        beforeCandidates: [
+          'images/before.png',
+          'images/before.PNG',
+          'images/Before.png',
+          'images/before.jpg',
+          'images/before.jfif',
+          'before.png',
+          'images/work2.jfif'
+        ],
         afterVideo: 'after.mp4',
-        afterImage: 'images/after.png',
-        fallbackImage: 'images/work2.jfif'
+        afterCandidates: [
+          'images/after.png',
+          'images/after.PNG',
+          'images/After.png',
+          'images/work2.jfif'
+        ]
       };
 
       const compareStage = document.getElementById('compare-stage');
@@ -3052,22 +3064,46 @@
       compareBeforeSvg.innerHTML = cyberCharSvg;
       compareAfterSvg.innerHTML = cyberCharSvg;
 
-      function loadCompareImage(imgEl, svgFallbackEl, primarySrc, secondarySrc) {
-        imgEl.dataset.step = 'primary';
-        imgEl.onerror = function () {
-          if (this.dataset.step === 'primary' && secondarySrc) {
-            this.dataset.step = 'secondary';
-            this.src = secondarySrc;
-          } else {
-            this.style.display = 'none';
+      function loadCompareImage(imgEl, svgFallbackEl, candidates) {
+        if (!imgEl || !candidates || candidates.length === 0) return;
+
+        // すでにHTMLのsrcで正常読み込み済みの場合はそのまま維持
+        if (imgEl.getAttribute('src') === candidates[0] && imgEl.complete && imgEl.naturalWidth > 0) {
+          imgEl.style.display = 'block';
+          svgFallbackEl.style.display = 'none';
+          return;
+        }
+
+        let idx = 0;
+
+        function tryNext() {
+          if (idx >= candidates.length) {
+            imgEl.style.display = 'none';
             svgFallbackEl.style.display = 'flex';
+            return;
           }
+          const nextSrc = candidates[idx++];
+          imgEl.src = nextSrc;
+        }
+
+        imgEl.onload = function () {
+          imgEl.style.display = 'block';
+          svgFallbackEl.style.display = 'none';
         };
-        imgEl.src = primarySrc;
+
+        imgEl.onerror = function () {
+          tryNext();
+        };
+
+        // HTMLの初期srcがすでに読み込み失敗していた場合は2番目から試す
+        if (imgEl.getAttribute('src') === candidates[0] && imgEl.complete && imgEl.naturalWidth === 0) {
+          idx = 1;
+        }
+        tryNext();
       }
 
-      loadCompareImage(compareBeforeImg, compareBeforeSvg, LIVE2D_DEMO_CONFIG.beforeImage, LIVE2D_DEMO_CONFIG.fallbackImage);
-      loadCompareImage(compareAfterImg, compareAfterSvg, LIVE2D_DEMO_CONFIG.afterImage, LIVE2D_DEMO_CONFIG.fallbackImage);
+      loadCompareImage(compareBeforeImg, compareBeforeSvg, LIVE2D_DEMO_CONFIG.beforeCandidates);
+      loadCompareImage(compareAfterImg, compareAfterSvg, LIVE2D_DEMO_CONFIG.afterCandidates);
 
       // 右側（AFTER）の16:9 Live2D動画を読み込み（ファイルが存在すれば自動で動画モードへ切替）
       if (compareAfterVideo && LIVE2D_DEMO_CONFIG.afterVideo) {
