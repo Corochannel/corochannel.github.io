@@ -2542,6 +2542,807 @@
       const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       /* ======================================================================
+         1. モバイルメニュー開閉
+         ====================================================================== */
+      const menuToggleBtn = document.getElementById('menu-toggle');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('icon-open');
+      const iconClose = document.getElementById('icon-close');
+
+      function setMobileMenu(isOpen) {
+        if (!mobileMenu) return;
+        mobileMenu.classList.toggle('is-open', isOpen);
+        if (iconOpen) iconOpen.style.display = isOpen ? 'none' : 'block';
+        if (iconClose) iconClose.style.display = isOpen ? 'block' : 'none';
+      }
+
+      if (menuToggleBtn && mobileMenu) {
+        menuToggleBtn.addEventListener('click', function () {
+          setMobileMenu(!mobileMenu.classList.contains('is-open'));
+        });
+
+        mobileMenu.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            setMobileMenu(false);
+          });
+        });
+      }
+
+      /* ======================================================================
          2. 背景の動的サイバーエフェクト（デジタルコードの雨＋連結ネオン粒子）
          ====================================================================== */
-// ... existing code ... -->
+      const canvas = document.getElementById('cyber-canvas');
+      if (canvas && canvas.getContext) {
+        const ctx = canvas.getContext('2d');
+        let cw = 0;
+        let ch = 0;
+        let dpr = 1;
+        let columns = 0;
+        let drops = [];
+        let particles = [];
+        const chars = '01COROCHANNEL<>[]{}#$%&*+=LIVE2D';
+        const pointer = { x: -9999, y: -9999 };
+
+        function initCanvas() {
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          cw = window.innerWidth;
+          ch = window.innerHeight;
+          canvas.width = Math.floor(cw * dpr);
+          canvas.height = Math.floor(ch * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+          // デジタルコードの雨の列を初期化
+          const fontSize = 15;
+          columns = Math.max(12, Math.floor(cw / 26));
+          drops = [];
+          for (let i = 0; i < columns; i++) {
+            drops.push({
+              x: i * (cw / columns) + 8,
+              y: Math.random() * ch,
+              speed: 0.7 + Math.random() * 1.4,
+              color: Math.random() > 0.35 ? 'rgba(0, 243, 255, 0.22)' : 'rgba(255, 42, 133, 0.2)',
+              size: fontSize
+            });
+          }
+
+          // ネオン粒子を初期化
+          const particleCount = cw < 768 ? 26 : 52;
+          particles = [];
+          for (let i = 0; i < particleCount; i++) {
+            particles.push({
+              x: Math.random() * cw,
+              y: Math.random() * ch,
+              vx: (Math.random() - 0.5) * 0.55,
+              vy: (Math.random() - 0.5) * 0.55,
+              r: 1.4 + Math.random() * 2.2,
+              hue: Math.random() > 0.45 ? '#00f3ff' : '#ff2a85'
+            });
+          }
+        }
+
+        function drawBackdrop() {
+          ctx.clearRect(0, 0, cw, ch);
+
+          // デジタルコードの雨
+          ctx.font = '700 13px Orbitron, monospace';
+          for (let i = 0; i < drops.length; i++) {
+            const d = drops[i];
+            const chText = chars.charAt(Math.floor(Math.random() * chars.length));
+            ctx.fillStyle = d.color;
+            ctx.fillText(chText, d.x, d.y);
+            if (!prefersReducedMotion) {
+              d.y += d.speed;
+              if (d.y > ch + 20) {
+                d.y = -20 - Math.random() * 120;
+              }
+            }
+          }
+
+          // ネオン粒子と連結ライン
+          for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+            if (!prefersReducedMotion) {
+              p.x += p.vx;
+              p.y += p.vy;
+              if (p.x < 0 || p.x > cw) p.vx *= -1;
+              if (p.y < 0 || p.y > ch) p.vy *= -1;
+
+              // マウスに軽く引き寄せ・反発
+              const dxm = pointer.x - p.x;
+              const dym = pointer.y - p.y;
+              const distM = Math.hypot(dxm, dym);
+              if (distM < 140 && distM > 1) {
+                p.x -= (dxm / distM) * 0.45;
+                p.y -= (dym / distM) * 0.45;
+              }
+            }
+
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = p.hue;
+            ctx.shadowBlur = 10;
+            ctx.shadowColor = p.hue;
+            ctx.fill();
+            ctx.shadowBlur = 0;
+
+            for (let j = i + 1; j < particles.length; j++) {
+              const q = particles[j];
+              const dist = Math.hypot(p.x - q.x, p.y - q.y);
+              if (dist < 130) {
+                const alpha = (1 - dist / 130) * 0.24;
+                ctx.beginPath();
+                ctx.moveTo(p.x, p.y);
+                ctx.lineTo(q.x, q.y);
+                ctx.strokeStyle = 'rgba(0, 243, 255, ' + alpha.toFixed(3) + ')';
+                ctx.lineWidth = 0.8;
+                ctx.stroke();
+              }
+            }
+          }
+
+          if (!prefersReducedMotion) {
+            window.requestAnimationFrame(drawBackdrop);
+          }
+        }
+
+        window.addEventListener('mousemove', function (e) {
+          pointer.x = e.clientX;
+          pointer.y = e.clientY;
+        }, { passive: true });
+
+        window.addEventListener('resize', initCanvas);
+        initCanvas();
+        drawBackdrop();
+      }
+
+      /* ======================================================================
+         3. 3Dチルト＆多層パララックス
+         ====================================================================== */
+      function attachTilt(el) {
+        if (!el || prefersReducedMotion) return;
+        const glare = el.querySelector('.tilt-glare');
+
+        el.addEventListener('mousemove', function (e) {
+          const rect = el.getBoundingClientRect();
+          const px = (e.clientX - rect.left) / rect.width;
+          const py = (e.clientY - rect.top) / rect.height;
+          const rotateY = (px - 0.5) * 14;
+          const rotateX = (0.5 - py) * 14;
+          el.style.transform = 'perspective(900px) rotateX(' + rotateX.toFixed(2) + 'deg) rotateY(' + rotateY.toFixed(2) + 'deg) translateY(-4px)';
+
+          if (glare) {
+            glare.style.background =
+              'radial-gradient(circle at ' + (px * 100).toFixed(1) + '% ' + (py * 100).toFixed(1) + '%, rgba(255,255,255,0.28), rgba(0,243,255,0.14) 36%, transparent 72%)';
+          }
+        });
+
+        el.addEventListener('mouseleave', function () {
+          el.style.transform = '';
+        });
+      }
+
+      document.querySelectorAll('.tilt-card').forEach(attachTilt);
+
+      // ヒーローエリアの多層パララックス
+      if (!prefersReducedMotion) {
+        const parallaxNodes = document.querySelectorAll('.hero-parallax-layer, .hero-parallax-item');
+        window.addEventListener('mousemove', function (e) {
+          const nx = (e.clientX / window.innerWidth - 0.5) * 2;
+          const ny = (e.clientY / window.innerHeight - 0.5) * 2;
+          parallaxNodes.forEach(function (node) {
+            const depth = parseFloat(node.getAttribute('data-depth') || '12');
+            node.style.transform = 'translate3d(' + (nx * depth).toFixed(1) + 'px, ' + (ny * depth).toFixed(1) + 'px, 0)';
+          });
+        }, { passive: true });
+      }
+
+      /* ======================================================================
+         4. スクロール連動スライド＆発光リビール
+         ====================================================================== */
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window && !prefersReducedMotion) {
+        const io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+
+        revealEls.forEach(function (el) {
+          io.observe(el);
+        });
+      } else {
+        revealEls.forEach(function (el) {
+          el.classList.add('is-visible');
+        });
+      }
+
+      /* ======================================================================
+         5. 「1枚絵 → Live2D」ビフォー・アフター比較スライダー
+         ====================================================================== */
+      const compareStage = document.getElementById('compare-stage');
+      const compareBeforeImg = document.getElementById('compare-before-img');
+      const compareBeforeSvg = document.getElementById('compare-before-svg');
+      const compareAfterLayer = document.getElementById('compare-after-layer');
+      const compareAfterVideo = document.getElementById('compare-after-video');
+      const compareAfterImg = document.getElementById('compare-after-img');
+      const compareAfterSvg = document.getElementById('compare-after-svg');
+      const compareHudOverlay = document.getElementById('live2d-hud-overlay');
+      const compareAfterBadge = document.getElementById('compare-after-badge');
+      const compareDivider = document.getElementById('compare-divider');
+      const compareHandle = document.getElementById('compare-handle');
+      const compareRange = document.getElementById('compare-range');
+      const compareVideoTools = document.getElementById('compare-video-tools');
+      const compareVideoPlayBtn = document.getElementById('compare-video-play-btn');
+      const compareHudToggleBtn = document.getElementById('compare-hud-toggle-btn');
+
+      // 画像読み込みの候補リストを順に試すユーティリティ
+      function loadWithFallbackList(imgEl, candidates, onAllFailed) {
+        if (!imgEl) return;
+        let idx = 0;
+        function tryNext() {
+          if (idx >= candidates.length) {
+            imgEl.style.display = 'none';
+            if (typeof onAllFailed === 'function') onAllFailed();
+            return;
+          }
+          const src = candidates[idx++];
+          imgEl.onerror = tryNext;
+          imgEl.onload = function () {
+            imgEl.style.display = 'block';
+          };
+          imgEl.src = src;
+        }
+        tryNext();
+      }
+
+      // フォールバック用サイバーSVGイラスト生成
+      function buildCompareFallbackSvg(label, accentColor) {
+        return (
+          '<svg viewBox="0 0 800 450" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">' +
+          '<defs><linearGradient id="cg_' + accentColor.replace('#', '') + '" x1="0" y1="0" x2="1" y2="1">' +
+          '<stop offset="0%" stop-color="#0b1330"/><stop offset="100%" stop-color="#171038"/></linearGradient></defs>' +
+          '<rect width="800" height="450" fill="url(#cg_' + accentColor.replace('#', '') + ')"/>' +
+          '<circle cx="400" cy="185" r="78" fill="rgba(255,255,255,0.06)" stroke="' + accentColor + '" stroke-width="2.5"/>' +
+          '<path d="M275 390 C285 295 335 268 400 268 C465 268 515 295 525 390" fill="rgba(255,255,255,0.06)" stroke="' + accentColor + '" stroke-width="2.5"/>' +
+          '<text x="400" y="422" text-anchor="middle" fill="' + accentColor + '" font-family="Orbitron, sans-serif" font-size="14" letter-spacing="2">' + label + '</text>' +
+          '</svg>'
+        );
+      }
+
+      if (compareStage && compareAfterLayer) {
+        // BEFORE画像：images/before.png を優先しつつ大文字・小文字違いにも対応
+        loadWithFallbackList(
+          compareBeforeImg,
+          ['images/before.png', 'images/before.PNG', 'images/Before.png', 'images/before.jpg', 'before.png'],
+          function () {
+            if (compareBeforeSvg) {
+              compareBeforeSvg.innerHTML = buildCompareFallbackSvg('BEFORE // 1枚絵 (images/before.png)', '#a8b5d1');
+              compareBeforeSvg.style.display = 'flex';
+            }
+          }
+        );
+
+        // AFTER：まず index.html と同じ階層の after.mp4 を試行
+        function fallbackAfterToImage() {
+          if (compareAfterVideo) compareAfterVideo.style.display = 'none';
+          if (compareHudOverlay) compareHudOverlay.style.display = 'block';
+          loadWithFallbackList(
+            compareAfterImg,
+            ['images/after.png', 'images/after.PNG', 'images/before.png', 'images/work1.jfif'],
+            function () {
+              if (compareAfterSvg) {
+                compareAfterSvg.innerHTML = buildCompareFallbackSvg('AFTER // Live2D RIGGING', '#00f3ff');
+                compareAfterSvg.style.display = 'flex';
+              }
+            }
+          );
+        }
+
+        if (compareAfterVideo) {
+          const videoCandidates = ['after.mp4', 'videos/after.mp4'];
+          let vIdx = 0;
+
+          function tryLoadVideo() {
+            if (vIdx >= videoCandidates.length) {
+              fallbackAfterToImage();
+              return;
+            }
+            const vSrc = videoCandidates[vIdx++];
+            compareAfterVideo.onerror = tryLoadVideo;
+            compareAfterVideo.onloadeddata = function () {
+              compareAfterVideo.style.display = 'block';
+              if (compareAfterImg) compareAfterImg.style.display = 'none';
+              if (compareAfterSvg) compareAfterSvg.style.display = 'none';
+              if (compareHudOverlay) compareHudOverlay.style.display = 'none';
+              if (compareAfterBadge) compareAfterBadge.textContent = 'AFTER // Live2D 動作動画';
+              if (compareVideoTools) compareVideoTools.classList.add('is-active');
+              compareAfterVideo.play().catch(function () {});
+            };
+            compareAfterVideo.src = vSrc;
+            compareAfterVideo.load();
+          }
+
+          tryLoadVideo();
+
+          // 動画再生／一時停止ボタン
+          if (compareVideoPlayBtn) {
+            compareVideoPlayBtn.addEventListener('click', function () {
+              if (compareAfterVideo.paused) {
+                compareAfterVideo.play().catch(function () {});
+                compareVideoPlayBtn.textContent = 'PAUSE VIDEO';
+              } else {
+                compareAfterVideo.pause();
+                compareVideoPlayBtn.textContent = 'PLAY VIDEO';
+              }
+            });
+          }
+
+          // メッシュHUD ON/OFFボタン
+          if (compareHudToggleBtn && compareHudOverlay) {
+            compareHudToggleBtn.addEventListener('click', function () {
+              const isHidden = compareHudOverlay.style.display === 'none';
+              compareHudOverlay.style.display = isHidden ? 'block' : 'none';
+              compareHudToggleBtn.textContent = isHidden ? 'MESH HUD: ON' : 'MESH HUD: OFF';
+            });
+          }
+        } else {
+          fallbackAfterToImage();
+        }
+
+        // スライダー位置更新（0〜100%）
+        function setComparePosition(percent) {
+          const clamped = Math.max(0, Math.min(100, percent));
+          compareAfterLayer.style.clipPath = 'inset(0 0 0 ' + clamped.toFixed(2) + '%)';
+          if (compareDivider) compareDivider.style.left = clamped.toFixed(2) + '%';
+          if (compareHandle) compareHandle.style.left = clamped.toFixed(2) + '%';
+          if (compareRange) compareRange.value = Math.round(clamped);
+        }
+
+        setComparePosition(50);
+
+        if (compareRange) {
+          compareRange.addEventListener('input', function () {
+            setComparePosition(parseFloat(compareRange.value));
+          });
+        }
+
+        let isComparing = false;
+
+        function updateFromClientX(clientX) {
+          const rect = compareStage.getBoundingClientRect();
+          if (rect.width <= 0) return;
+          const pct = ((clientX - rect.left) / rect.width) * 100;
+          setComparePosition(pct);
+        }
+
+        compareStage.addEventListener('mousedown', function (e) {
+          isComparing = true;
+          updateFromClientX(e.clientX);
+        });
+
+        window.addEventListener('mousemove', function (e) {
+          if (!isComparing) return;
+          updateFromClientX(e.clientX);
+        });
+
+        window.addEventListener('mouseup', function () {
+          isComparing = false;
+        });
+
+        compareStage.addEventListener('touchstart', function (e) {
+          if (e.touches && e.touches[0]) {
+            isComparing = true;
+            updateFromClientX(e.touches[0].clientX);
+          }
+        }, { passive: true });
+
+        compareStage.addEventListener('touchmove', function (e) {
+          if (!isComparing || !e.touches || !e.touches[0]) return;
+          updateFromClientX(e.touches[0].clientX);
+        }, { passive: true });
+
+        compareStage.addEventListener('touchend', function () {
+          isComparing = false;
+        });
+      }
+
+      /* ======================================================================
+         6. 横スクロール＆自動で流れる作品ギャラリー・スライダー
+         ====================================================================== */
+      // ▼ 作品データ（youtubeUrl にYouTubeのURLを入れるとモーダルで動画再生されます）
+      const WORKS_DATA = [
+        {
+          id: 'work1',
+          title: '全員集合',
+          tag: 'PORTFOLIO // 01',
+          tags: ['Live2D', 'VTube Studio', 'グループビジュアル'],
+          image: 'images/work1.jfif',
+          youtubeUrl: '',
+          videoUrl: '',
+          desc: '個性豊かなキャラクターたちが集結したキービジュアル作品。それぞれの表情やシルエットが引き立つように仕上げています。'
+        },
+        {
+          id: 'work2',
+          title: 'Cedex',
+          tag: 'PORTFOLIO // 02',
+          tags: ['Live2D', 'キャラクター制作', 'サイバー'],
+          image: 'images/work2.jfif',
+          youtubeUrl: '',
+          videoUrl: '',
+          desc: 'クールで存在感のあるキャラクター「Cedex」。配信画面で映える視線表現・表情差分・揺れ表現を意識したデザインです。'
+        },
+        {
+          id: 'work3',
+          title: 'RoseImp',
+          tag: 'PORTFOLIO // 03',
+          tags: ['Live2D', '高可動モデリング', '衣装・アクセ揺れ'],
+          image: 'images/work3.jfif',
+          youtubeUrl: '',
+          videoUrl: '',
+          desc: '華やかさと可愛らしさを兼ね備えた「RoseImp」。髪やアクセサリーの細かな揺れまで映える魅力的なモデル作品です。'
+        }
+      ];
+
+      const sliderViewport = document.getElementById('slider-viewport');
+      const sliderTrack = document.getElementById('slider-track');
+      const sliderPrevBtn = document.getElementById('slider-prev');
+      const sliderNextBtn = document.getElementById('slider-next');
+      const sliderToggleBtn = document.getElementById('slider-toggle');
+
+      function createWorkCard(work) {
+        const card = document.createElement('article');
+        card.className = 'cyber-card tilt-card work-slide-card';
+        card.setAttribute('data-work-id', work.id);
+
+        card.innerHTML =
+          '<div class="tilt-glare"></div>' +
+          '<div class="work-thumb">' +
+            '<span class="work-tag-badge">' + work.tag + '</span>' +
+            '<img src="' + work.image + '" alt="' + work.title + '" draggable="false">' +
+            '<div class="work-fallback">' +
+              '<span class="font-orbitron" style="color:var(--cyan); font-size:0.8rem; letter-spacing:0.15em;">PREVIEW</span>' +
+              '<strong style="font-size:1.1rem; color:#fff;">' + work.title + '</strong>' +
+            '</div>' +
+            '<span class="work-zoom-hint">CLICK // VIEW</span>' +
+          '</div>' +
+          '<div class="work-body">' +
+            '<h3 class="work-title">' + work.title + '</h3>' +
+            '<p class="work-desc">' + work.desc + '</p>' +
+          '</div>';
+
+        const img = card.querySelector('img');
+        const fallback = card.querySelector('.work-fallback');
+        if (img && fallback) {
+          img.addEventListener('error', function () {
+            img.style.display = 'none';
+            fallback.style.display = 'flex';
+          });
+        }
+
+        attachTilt(card);
+        return card;
+      }
+
+      if (sliderViewport && sliderTrack && WORKS_DATA.length > 0) {
+        // 途切れないループのため3セット分を生成
+        const repeatCount = 3;
+        for (let r = 0; r < repeatCount; r++) {
+          WORKS_DATA.forEach(function (work) {
+            sliderTrack.appendChild(createWorkCard(work));
+          });
+        }
+
+        let offset = 0;
+        let isPaused = false;
+        let isHovered = false;
+        let isDragging = false;
+        let dragStartX = 0;
+        let dragStartOffset = 0;
+        let dragMoved = 0;
+        const autoSpeed = 0.65;
+
+        function getLoopWidth() {
+          return sliderTrack.scrollWidth / repeatCount;
+        }
+
+        function normalizeOffset() {
+          const loopW = getLoopWidth();
+          if (loopW <= 0) return;
+          while (offset >= loopW) offset -= loopW;
+          while (offset < 0) offset += loopW;
+        }
+
+        function renderSlider() {
+          if (!prefersReducedMotion && !isPaused && !isHovered && !isDragging) {
+            offset += autoSpeed;
+            normalizeOffset();
+          }
+          sliderTrack.style.transform = 'translate3d(' + (-offset).toFixed(2) + 'px, 0, 0)';
+          window.requestAnimationFrame(renderSlider);
+        }
+
+        window.requestAnimationFrame(renderSlider);
+
+        sliderViewport.addEventListener('mouseenter', function () { isHovered = true; });
+        sliderViewport.addEventListener('mouseleave', function () { isHovered = false; });
+
+        // ドラッグ操作（マウス）
+        sliderViewport.addEventListener('mousedown', function (e) {
+          isDragging = true;
+          dragMoved = 0;
+          dragStartX = e.clientX;
+          dragStartOffset = offset;
+          sliderViewport.classList.add('is-dragging');
+        });
+
+        window.addEventListener('mousemove', function (e) {
+          if (!isDragging) return;
+          const dx = e.clientX - dragStartX;
+          dragMoved = Math.abs(dx);
+          offset = dragStartOffset - dx;
+          normalizeOffset();
+        });
+
+        window.addEventListener('mouseup', function () {
+          if (!isDragging) return;
+          isDragging = false;
+          sliderViewport.classList.remove('is-dragging');
+        });
+
+        // スワイプ操作（タッチ）
+        sliderViewport.addEventListener('touchstart', function (e) {
+          if (!e.touches || !e.touches[0]) return;
+          isDragging = true;
+          dragMoved = 0;
+          dragStartX = e.touches[0].clientX;
+          dragStartOffset = offset;
+        }, { passive: true });
+
+        sliderViewport.addEventListener('touchmove', function (e) {
+          if (!isDragging || !e.touches || !e.touches[0]) return;
+          const dx = e.touches[0].clientX - dragStartX;
+          dragMoved = Math.abs(dx);
+          offset = dragStartOffset - dx;
+          normalizeOffset();
+        }, { passive: true });
+
+        sliderViewport.addEventListener('touchend', function () {
+          isDragging = false;
+        });
+
+        // PREV / NEXT / PAUSEボタン
+        if (sliderPrevBtn) {
+          sliderPrevBtn.addEventListener('click', function () {
+            offset -= 340;
+            normalizeOffset();
+          });
+        }
+
+        if (sliderNextBtn) {
+          sliderNextBtn.addEventListener('click', function () {
+            offset += 340;
+            normalizeOffset();
+          });
+        }
+
+        if (sliderToggleBtn) {
+          sliderToggleBtn.addEventListener('click', function () {
+            isPaused = !isPaused;
+            sliderToggleBtn.textContent = isPaused ? 'PLAY' : 'PAUSE';
+            sliderToggleBtn.classList.toggle('is-paused', isPaused);
+          });
+        }
+
+        // カードクリックでモーダルを開く（ドラッグ時は誤爆防止）
+        sliderTrack.addEventListener('click', function (e) {
+          if (dragMoved > 8) return;
+          const card = e.target.closest('.work-slide-card');
+          if (!card) return;
+          const id = card.getAttribute('data-work-id');
+          const found = WORKS_DATA.find(function (w) { return w.id === id; });
+          if (found) openWorkModal(found);
+        });
+      }
+
+      /* ======================================================================
+         7. 動くショーケース（動画＆VTube Studio擬似トラッキング対応モーダル）
+         ====================================================================== */
+      const workModal = document.getElementById('work-modal');
+      const modalCloseBtn = document.getElementById('modal-close');
+      const tabMotionBtn = document.getElementById('tab-motion');
+      const tabStillBtn = document.getElementById('tab-still');
+      const modalMedia = document.getElementById('modal-media');
+      const modalTags = document.getElementById('modal-tags');
+      const modalTitle = document.getElementById('modal-title');
+      const modalDesc = document.getElementById('modal-desc');
+
+      let activeWork = null;
+      let activeTab = 'motion';
+
+      function extractYoutubeEmbedUrl(url) {
+        if (!url) return '';
+        const match = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+        return match ? 'https://www.youtube.com/embed/' + match[1] + '?autoplay=1&rel=0' : '';
+      }
+
+      function renderModalMedia() {
+        if (!modalMedia || !activeWork) return;
+        modalMedia.innerHTML = '';
+
+        if (activeTab === 'motion') {
+          const ytEmbed = extractYoutubeEmbedUrl(activeWork.youtubeUrl);
+          if (ytEmbed) {
+            const iframe = document.createElement('iframe');
+            iframe.src = ytEmbed;
+            iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+            iframe.allowFullscreen = true;
+            modalMedia.appendChild(iframe);
+            return;
+          }
+
+          if (activeWork.videoUrl) {
+            const video = document.createElement('video');
+            video.src = activeWork.videoUrl;
+            video.controls = true;
+            video.autoplay = true;
+            video.loop = true;
+            video.playsInline = true;
+            modalMedia.appendChild(video);
+            return;
+          }
+
+          // 動画未設定時は VTube Studio 擬似トラッキングデモを表示
+          const stage = document.createElement('div');
+          stage.className = 'vts-sim-stage';
+          stage.innerHTML =
+            '<div class="vts-hud-top"><span class="status-pulse"></span><span>VTS TRACKING SIMULATOR // LIVE</span></div>' +
+            '<div class="vts-sim-avatar">' +
+              '<img src="' + activeWork.image + '" alt="' + activeWork.title + '">' +
+            '</div>' +
+            '<div class="vts-hud-bottom">' +
+              '<span>カーソルを動かすと立体トラッキングを体験できます</span>' +
+              '<span class="font-orbitron" style="color:var(--cyan);">X / Y / Z + BREATH</span>' +
+            '</div>';
+
+          const avatar = stage.querySelector('.vts-sim-avatar');
+          const img = stage.querySelector('img');
+          if (img) {
+            img.addEventListener('error', function () {
+              avatar.innerHTML = buildCompareFallbackSvg(activeWork.title, '#00f3ff');
+            });
+          }
+
+          if (!prefersReducedMotion && avatar) {
+            stage.addEventListener('mousemove', function (e) {
+              const rect = stage.getBoundingClientRect();
+              const nx = (e.clientX - rect.left) / rect.width - 0.5;
+              const ny = (e.clientY - rect.top) / rect.height - 0.5;
+              avatar.style.transform =
+                'rotateY(' + (nx * 24).toFixed(1) + 'deg) rotateX(' + (-ny * 18).toFixed(1) + 'deg) translateX(' + (nx * 14).toFixed(1) + 'px)';
+            });
+            stage.addEventListener('mouseleave', function () {
+              avatar.style.transform = '';
+            });
+          }
+
+          modalMedia.appendChild(stage);
+        } else {
+          // STILL / 静止画タブ
+          const img = document.createElement('img');
+          img.src = activeWork.image;
+          img.alt = activeWork.title;
+          img.addEventListener('error', function () {
+            modalMedia.innerHTML = buildCompareFallbackSvg(activeWork.title, '#ff2a85');
+          });
+          modalMedia.appendChild(img);
+        }
+      }
+
+      function setModalTab(tabName) {
+        activeTab = tabName;
+        if (tabMotionBtn) {
+          const isMotion = tabName === 'motion';
+          tabMotionBtn.classList.toggle('is-active', isMotion);
+          tabMotionBtn.setAttribute('aria-selected', String(isMotion));
+        }
+        if (tabStillBtn) {
+          const isStill = tabName === 'still';
+          tabStillBtn.classList.toggle('is-active', isStill);
+          tabStillBtn.setAttribute('aria-selected', String(isStill));
+        }
+        renderModalMedia();
+      }
+
+      function openWorkModal(work) {
+        if (!workModal) return;
+        activeWork = work;
+        if (modalTitle) modalTitle.textContent = work.title;
+        if (modalDesc) modalDesc.textContent = work.desc;
+        if (modalTags) {
+          let html = '<span class="modal-tag">' + work.tag + '</span>';
+          if (Array.isArray(work.tags)) {
+            work.tags.forEach(function (t) {
+              html += '<span class="modal-tag sub">#' + t + '</span>';
+            });
+          }
+          modalTags.innerHTML = html;
+        }
+        setModalTab('motion');
+        workModal.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeWorkModal() {
+        if (!workModal) return;
+        workModal.classList.remove('is-open');
+        document.body.style.overflow = '';
+        if (modalMedia) modalMedia.innerHTML = '';
+        activeWork = null;
+      }
+
+      if (tabMotionBtn) tabMotionBtn.addEventListener('click', function () { setModalTab('motion'); });
+      if (tabStillBtn) tabStillBtn.addEventListener('click', function () { setModalTab('still'); });
+      if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeWorkModal);
+
+      if (workModal) {
+        workModal.addEventListener('click', function (e) {
+          if (e.target === workModal) closeWorkModal();
+        });
+      }
+
+      window.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && workModal && workModal.classList.contains('is-open')) {
+          closeWorkModal();
+        }
+      });
+
+      /* ======================================================================
+         8. 相談テンプレートのワンクリックコピー機能
+         ====================================================================== */
+      const copyBtn = document.getElementById('copy-template-btn');
+      const copyFeedback = document.getElementById('copy-feedback');
+      const TEMPLATE_TEXT =
+        '【Live2Dモデリングご相談テンプレート】\n' +
+        '・立ち絵（PNGまたはPSD）と画像サイズ：\n' +
+        '・希望プラン（ライト / スタンダード / プレミアム / 要相談）：\n' +
+        '・動かしたい部分・ご希望の表情：\n' +
+        '・画面に映したい範囲（バストアップ等）：\n' +
+        '・希望納期（配信開始予定日など）：\n' +
+        '・収益化の予定（あり / なし / 予定）：\n' +
+        '・立ち絵の制作者様と、改変・パーツ分け・Live2D化・配信利用の許可の有無：';
+
+      function showCopyFeedback() {
+        if (!copyFeedback) return;
+        copyFeedback.classList.add('is-shown');
+        window.setTimeout(function () {
+          copyFeedback.classList.remove('is-shown');
+        }, 4200);
+      }
+
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          try {
+            const textarea = document.createElement('textarea');
+            textarea.value = TEMPLATE_TEXT;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.focus();
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+            showCopyFeedback();
+          } catch (err) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(TEMPLATE_TEXT).then(showCopyFeedback).catch(function () {});
+            }
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
