@@ -2569,7 +2569,7 @@
       }
 
       /* ======================================================================
-         2. 背景の動的サイバーエフェクト（デジタルコードの雨＋連結ネオン粒子）
+         2. 背景の動的サイバーエフェクト（ネオン・データストリーム＋連結ネオン粒子）
          ====================================================================== */
       const canvas = document.getElementById('cyber-canvas');
       if (canvas && canvas.getContext) {
@@ -2577,10 +2577,8 @@
         let cw = 0;
         let ch = 0;
         let dpr = 1;
-        let columns = 0;
-        let drops = [];
+        let streams = [];
         let particles = [];
-        const chars = '01COROCHANNEL<>[]{}#$%&*+=LIVE2D';
         const pointer = { x: -9999, y: -9999 };
 
         function initCanvas() {
@@ -2591,30 +2589,38 @@
           canvas.height = Math.floor(ch * dpr);
           ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-          // デジタルコードの雨の列を初期化
-          const fontSize = 15;
-          columns = Math.max(12, Math.floor(cw / 26));
-          drops = [];
-          for (let i = 0; i < columns; i++) {
-            drops.push({
-              x: i * (cw / columns) + 8,
+          // 滑らかに降るネオン・データストリーム（光の筋）を初期化
+          const streamCount = cw < 768 ? 18 : 34;
+          const palette = [
+            { rgb: '0, 243, 255', head: '#7df9ff' },
+            { rgb: '255, 42, 133', head: '#ff85bc' },
+            { rgb: '157, 78, 221', head: '#d8a7ff' }
+          ];
+          streams = [];
+          for (let i = 0; i < streamCount; i++) {
+            const tone = palette[i % palette.length];
+            streams.push({
+              x: (i + 0.5) * (cw / streamCount) + (Math.random() - 0.5) * 24,
               y: Math.random() * ch,
-              speed: 0.7 + Math.random() * 1.4,
-              color: Math.random() > 0.35 ? 'rgba(0, 243, 255, 0.22)' : 'rgba(255, 42, 133, 0.2)',
-              size: fontSize
+              length: 48 + Math.random() * 95,
+              speed: 0.9 + Math.random() * 1.6,
+              width: 1.1 + Math.random() * 1.1,
+              alpha: 0.22 + Math.random() * 0.28,
+              rgb: tone.rgb,
+              head: tone.head
             });
           }
 
           // ネオン粒子を初期化
-          const particleCount = cw < 768 ? 26 : 52;
+          const particleCount = cw < 768 ? 24 : 46;
           particles = [];
           for (let i = 0; i < particleCount; i++) {
             particles.push({
               x: Math.random() * cw,
               y: Math.random() * ch,
-              vx: (Math.random() - 0.5) * 0.55,
-              vy: (Math.random() - 0.5) * 0.55,
-              r: 1.4 + Math.random() * 2.2,
+              vx: (Math.random() - 0.5) * 0.45,
+              vy: (Math.random() - 0.5) * 0.45,
+              r: 1.4 + Math.random() * 2.0,
               hue: Math.random() > 0.45 ? '#00f3ff' : '#ff2a85'
             });
           }
@@ -2623,17 +2629,36 @@
         function drawBackdrop() {
           ctx.clearRect(0, 0, cw, ch);
 
-          // デジタルコードの雨
-          ctx.font = '700 13px Orbitron, monospace';
-          for (let i = 0; i < drops.length; i++) {
-            const d = drops[i];
-            const chText = chars.charAt(Math.floor(Math.random() * chars.length));
-            ctx.fillStyle = d.color;
-            ctx.fillText(chText, d.x, d.y);
+          // 滑らかに降るネオン・データストリーム（スクエアノイズを解消）
+          ctx.lineCap = 'round';
+          for (let i = 0; i < streams.length; i++) {
+            const s = streams[i];
+            const tailY = s.y - s.length;
+            const grad = ctx.createLinearGradient(s.x, tailY, s.x, s.y);
+            grad.addColorStop(0, 'rgba(' + s.rgb + ', 0)');
+            grad.addColorStop(0.75, 'rgba(' + s.rgb + ', ' + (s.alpha * 0.55).toFixed(3) + ')');
+            grad.addColorStop(1, 'rgba(' + s.rgb + ', ' + s.alpha.toFixed(3) + ')');
+
+            ctx.beginPath();
+            ctx.moveTo(s.x, tailY);
+            ctx.lineTo(s.x, s.y);
+            ctx.strokeStyle = grad;
+            ctx.lineWidth = s.width;
+            ctx.stroke();
+
+            // 先端の柔らかな発光ドット
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.width * 1.15, 0, Math.PI * 2);
+            ctx.fillStyle = s.head;
+            ctx.globalAlpha = Math.min(1, s.alpha + 0.25);
+            ctx.fill();
+            ctx.globalAlpha = 1;
+
             if (!prefersReducedMotion) {
-              d.y += d.speed;
-              if (d.y > ch + 20) {
-                d.y = -20 - Math.random() * 120;
+              s.y += s.speed;
+              if (s.y - s.length > ch + 20) {
+                s.y = -20 - Math.random() * 160;
+                s.x = Math.random() * cw;
               }
             }
           }
@@ -2647,7 +2672,7 @@
               if (p.x < 0 || p.x > cw) p.vx *= -1;
               if (p.y < 0 || p.y > ch) p.vy *= -1;
 
-              // マウスに軽く引き寄せ・反発
+              // マウスに軽く反発
               const dxm = pointer.x - p.x;
               const dym = pointer.y - p.y;
               const distM = Math.hypot(dxm, dym);
@@ -2669,7 +2694,7 @@
               const q = particles[j];
               const dist = Math.hypot(p.x - q.x, p.y - q.y);
               if (dist < 130) {
-                const alpha = (1 - dist / 130) * 0.24;
+                const alpha = (1 - dist / 130) * 0.22;
                 ctx.beginPath();
                 ctx.moveTo(p.x, p.y);
                 ctx.lineTo(q.x, q.y);
@@ -2778,9 +2803,17 @@
       const compareVideoPlayBtn = document.getElementById('compare-video-play-btn');
       const compareHudToggleBtn = document.getElementById('compare-hud-toggle-btn');
 
-      // 画像読み込みの候補リストを順に試すユーティリティ
-      function loadWithFallbackList(imgEl, candidates, onAllFailed) {
+      // 画像読み込みの候補リストを順にプリロード検証して確実に表示するユーティリティ
+      function loadWithFallbackList(imgEl, candidates, onLoaded, onAllFailed) {
         if (!imgEl) return;
+
+        // すでにHTML側で正常に読み込み済みの場合はそのまま表示
+        if (imgEl.complete && imgEl.naturalWidth > 0) {
+          imgEl.style.display = 'block';
+          if (typeof onLoaded === 'function') onLoaded();
+          return;
+        }
+
         let idx = 0;
         function tryNext() {
           if (idx >= candidates.length) {
@@ -2789,11 +2822,14 @@
             return;
           }
           const src = candidates[idx++];
-          imgEl.onerror = tryNext;
-          imgEl.onload = function () {
+          const probe = new Image();
+          probe.onload = function () {
+            imgEl.src = src;
             imgEl.style.display = 'block';
+            if (typeof onLoaded === 'function') onLoaded();
           };
-          imgEl.src = src;
+          probe.onerror = tryNext;
+          probe.src = src;
         }
         tryNext();
       }
@@ -2813,10 +2849,23 @@
       }
 
       if (compareStage && compareAfterLayer) {
-        // BEFORE画像：images/before.png を優先しつつ大文字・小文字違いにも対応
+        // BEFORE画像：images/before.png を最優先し、大文字小文字や拡張子違いも安全に検証
         loadWithFallbackList(
           compareBeforeImg,
-          ['images/before.png', 'images/before.PNG', 'images/Before.png', 'images/before.jpg', 'before.png'],
+          [
+            'images/before.png',
+            './images/before.png',
+            'images/before.PNG',
+            'images/Before.png',
+            'images/before.jpg',
+            'images/before.jpeg',
+            'images/before.jfif',
+            'images/before.webp',
+            'before.png'
+          ],
+          function () {
+            if (compareBeforeSvg) compareBeforeSvg.style.display = 'none';
+          },
           function () {
             if (compareBeforeSvg) {
               compareBeforeSvg.innerHTML = buildCompareFallbackSvg('BEFORE // 1枚絵 (images/before.png)', '#a8b5d1');
@@ -2832,6 +2881,9 @@
           loadWithFallbackList(
             compareAfterImg,
             ['images/after.png', 'images/after.PNG', 'images/before.png', 'images/work1.jfif'],
+            function () {
+              if (compareAfterSvg) compareAfterSvg.style.display = 'none';
+            },
             function () {
               if (compareAfterSvg) {
                 compareAfterSvg.innerHTML = buildCompareFallbackSvg('AFTER // Live2D RIGGING', '#00f3ff');
