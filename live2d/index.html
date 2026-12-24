@@ -4,13 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TypeScript HTML App</title>
-  <style>html,body{margin:0;overflow:hidden}html{overscroll-behavior-x:none;touch-action:none}body{flex-wrap:wrap;display:flex}body>canvas{width:100svw;height:100svh}#lockButton{z-index:10;cursor:pointer;background:#ffffffd9;border:1px solid #888;border-radius:8px;padding:8px 12px;font-size:14px;position:fixed;top:12px;left:12px}</style>
+  <style>html,body{margin:0;overflow:hidden}html{overscroll-behavior-x:none;touch-action:none}body{flex-wrap:wrap;display:flex}body>canvas{width:100svw;height:100svh}#lockButton{z-index:10;cursor:pointer;background:#ffffffd9;border:1px solid #888;border-radius:8px;padding:8px 12px;font-size:14px;position:fixed;top:12px;left:12px}#motionButtons{z-index:10;background:#00000073;border-radius:12px;flex-wrap:wrap;justify-content:center;gap:6px;width:max-content;max-width:calc(100vw - 24px);padding:8px;display:flex;position:fixed;bottom:12px;left:50%;transform:translate(-50%)}.motion-btn{cursor:pointer;background:#ffffffd9;border:1px solid #fff9;border-radius:8px;padding:6px 10px;font-size:12px}.motion-btn.is-active{color:#fff;background:#00bcd4}</style>
   <!-- Live2DCubismCore script -->
   <script src = "./Core/live2dcubismcore.js"></script>
   <!-- Build script -->
-  <script type="module" crossorigin src="./assets/index-CPVY0_32.js"></script>
+  <script type="module" crossorigin src="./assets/index-CzV9eb4t.js"></script>
 </head>
 <body>
   <button id="lockButton" type="button" aria-pressed="false">操作ロック: オフ</button>
+  <div id="motionButtons"></div>
 </body>
 </html>
