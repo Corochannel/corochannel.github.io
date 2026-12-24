@@ -492,12 +492,12 @@
     }
 
     /* ==========================================================================
-       5. ヒーロー＆プロフィール (HERO & PROFILE)
+       5. ヒーローエリア (HERO)
        ========================================================================== */
     .hero-section {
-      min-height: 100vh;
-      padding-top: calc(var(--header-h) + 56px);
-      padding-bottom: 72px;
+      min-height: 76vh;
+      padding-top: calc(var(--header-h) + 72px);
+      padding-bottom: 64px;
       display: flex;
       align-items: center;
       overflow: hidden;
@@ -534,11 +534,10 @@
     @keyframes slowSpin { to { transform: rotate(360deg); } }
     @keyframes slowSpinReverse { to { transform: rotate(-360deg); } }
 
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 44px;
-      align-items: center;
+    .hero-center {
+      max-width: 820px;
+      margin: 0 auto;
+      text-align: center;
       position: relative;
       z-index: 2;
     }
@@ -573,66 +572,39 @@
     }
 
     .hero-title {
-      font-size: clamp(2rem, 5vw, 3.6rem);
+      font-size: clamp(2.2rem, 5.5vw, 3.8rem);
       font-weight: 900;
       line-height: 1.2;
-      margin-bottom: 18px;
+      margin-bottom: 24px;
       letter-spacing: -0.01em;
     }
 
-    .hero-lead {
-      font-size: clamp(0.95rem, 1.8vw, 1.08rem);
-      color: var(--text-sub);
-      margin-bottom: 26px;
-      max-width: 560px;
-    }
-
-    .hero-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 30px;
-    }
-
-    .skill-tag {
-      padding: 5px 12px;
-      border-radius: 8px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      border: 1px solid rgba(0, 243, 255, 0.35);
-      background: rgba(0, 243, 255, 0.08);
-      color: var(--cyan);
-    }
-
-    .skill-tag.pink {
-      border-color: rgba(255, 42, 133, 0.4);
-      background: rgba(255, 42, 133, 0.1);
-      color: #ff7ab5;
-    }
-
-    .skill-tag.purple {
-      border-color: rgba(157, 78, 221, 0.45);
-      background: rgba(157, 78, 221, 0.14);
-      color: #d8a7ff;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-
-    /* ヒーロー右側の3Dチルト・プロフィールカード */
-    .hero-profile-card {
-      padding: 28px;
-      text-align: center;
+    /* リンク集上部の3Dチルト・プロフィールカード */
+    .links-profile-card {
+      max-width: 820px;
+      margin: 0 auto 36px;
+      padding: 32px 34px;
       border-color: rgba(0, 243, 255, 0.4);
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      text-align: left;
+    }
+
+    .links-profile-card .hex-avatar-wrap {
+      flex-shrink: 0;
+      margin: 0;
+    }
+
+    .links-profile-info {
+      flex: 1;
+      min-width: 0;
     }
 
     .hex-avatar-wrap {
       position: relative;
-      width: 210px;
-      height: 210px;
+      width: 190px;
+      height: 190px;
       margin: 0 auto 20px;
       transform: translateZ(34px);
     }
@@ -1839,9 +1811,6 @@
        10. レスポンシブ＆アクセシビリティ（prefers-reduced-motion）
        ========================================================================== */
     @media (max-width: 980px) {
-      .hero-grid { grid-template-columns: 1fr; text-align: center; gap: 36px; }
-      .hero-lead { margin-left: auto; margin-right: auto; }
-      .hero-tags, .hero-actions { justify-content: center; }
       .demo-grid { grid-template-columns: 1fr; }
       .plans-grid { grid-template-columns: 1fr; }
       .steps-grid { grid-template-columns: repeat(2, 1fr); }
@@ -1854,12 +1823,17 @@
       .brand-sub { display: none; }
       .info-two-col { grid-template-columns: 1fr; }
       section { padding: 72px 0; }
+      .links-profile-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 26px 22px;
+        gap: 20px;
+      }
     }
 
     @media (max-width: 520px) {
       .steps-grid { grid-template-columns: 1fr; }
       .links-grid { grid-template-columns: 1fr; }
-      .hero-actions .btn { width: 100%; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1897,7 +1871,7 @@
       </a>
 
       <nav class="desktop-nav" aria-label="メインナビゲーション">
-        <a href="#profile" class="nav-link">PROFILE</a>
+        <a href="#profile" class="nav-link">TOP</a>
         <a href="#commission" class="nav-link">PLANS</a>
         <a href="#live2d-demo" class="nav-link">LIVE2D DEMO</a>
         <a href="#workflow" class="nav-link">FLOW</a>
@@ -1918,18 +1892,18 @@
 
   <!-- スマホ用ドロップダウンメニュー -->
   <div id="mobile-menu" class="mobile-menu">
-    <a href="#profile" class="mobile-nav-link">PROFILE <span>プロフィール</span></a>
+    <a href="#profile" class="mobile-nav-link">TOP <span>トップ</span></a>
     <a href="#commission" class="mobile-nav-link">PLANS <span>料金プラン</span></a>
     <a href="#live2d-demo" class="mobile-nav-link">LIVE2D DEMO <span>1枚絵→Live2D比較</span></a>
     <a href="#workflow" class="mobile-nav-link">FLOW <span>納品までの流れ</span></a>
     <a href="#gallery" class="mobile-nav-link">GALLERY <span>作品ギャラリー</span></a>
-    <a href="#links" class="mobile-nav-link">LINKS <span>リンク・お問い合わせ</span></a>
+    <a href="#links" class="mobile-nav-link">LINKS <span>プロフィール・リンク集</span></a>
   </div>
 
   <main>
 
     <!-- ======================================================================
-         4. ヒーロー＆プロフィール (HERO & PROFILE)
+         4. ヒーローエリア (HERO)
          ====================================================================== -->
     <section id="profile" class="hero-section">
       <!-- マウス連動パララックス背景リング -->
@@ -1941,88 +1915,27 @@
       </div>
 
       <div class="container">
-        <div class="hero-grid">
-          <!-- 左：ヒーロー見出し＆アクション -->
-          <div class="hero-parallax-item" data-depth="10">
-            <div class="status-pill">
-              <span class="status-pulse"></span>
-              SYSTEM ONLINE // LIVE2D CREATOR
-            </div>
-
-            <!-- ▼ サイトタイトル -->
-            <h1 class="hero-title">
-              <span class="text-glow-cyan">ころちゃんねる。</span>
-            </h1>
-
-            <!-- ▼ キャッチコピー（後から自由に編集できます） -->
-            <p class="hero-lead">
-              近未来とポップが交差するクリエイティブ空間。<br>
-              VTuber向けLive2Dモデリング・パーツ分け・配信クリエイティブを通じて、あなたの「動かしたい」を形にします。
-            </p>
-
-            <div class="hero-actions">
-              <a href="#commission" class="btn btn-pink">
-                <span>ご依頼・料金プラン</span>
-                <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
-                </svg>
-              </a>
-              <a href="#gallery" class="btn btn-cyan">
-                <span>作品ギャラリーを見る</span>
-                <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
-                </svg>
-              </a>
-            </div>
+        <div class="hero-center hero-parallax-item" data-depth="10">
+          <div class="status-pill">
+            <span class="status-pulse"></span>
+            SYSTEM ONLINE // LIVE2D CREATOR
           </div>
 
-          <!-- 右：3Dチルト＆パララックス対応プロフィールカード -->
-          <div class="hero-parallax-item" data-depth="20">
-            <div class="cyber-card tilt-card hero-profile-card">
-              <div class="tilt-glare"></div>
+          <!-- ▼ サイトタイトル -->
+          <h1 class="hero-title">
+            <span class="text-glow-cyan">ころちゃんねる。</span>
+          </h1>
 
-              <!-- ▼ プロフィールアイコン画像（images/icon.png を参照。読み込み失敗時はSVGフォールバック） -->
-              <div class="hex-avatar-wrap">
-                <div class="hex-frame">
-                  <div class="hex-inner">
-                    <img
-                      src="images/icon.png"
-                      alt="ころちゃんねる。"
-                      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                    >
-                    <div style="display:none; width:100%; height:100%; align-items:center; justify-content:center; background:#0b1026;">
-                      <svg width="110" height="110" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <circle cx="60" cy="46" r="22" stroke="url(#heroGrad)" stroke-width="3" fill="rgba(0,243,255,0.12)"/>
-                        <path d="M24 102C24 82 40 72 60 72C80 72 96 82 96 102" stroke="url(#heroGrad)" stroke-width="3" stroke-linecap="round" fill="rgba(255,42,133,0.12)"/>
-                        <path d="M36 28L44 16L52 24" stroke="#00f3ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M84 28L76 16L68 24" stroke="#ff2a85" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                        <circle cx="52" cy="46" r="3" fill="#00f3ff"/>
-                        <circle cx="68" cy="46" r="3" fill="#ff2a85"/>
-                        <defs>
-                          <linearGradient id="heroGrad" x1="20" y1="20" x2="100" y2="100" gradientUnits="userSpaceOnUse">
-                            <stop stop-color="#00f3ff"/>
-                            <stop offset="1" stop-color="#ff2a85"/>
-                          </linearGradient>
-                        </defs>
-                      </svg>
-                    </div>
-                  </div>
-                </div>
-                <span class="avatar-badge">CREATOR // ONLINE</span>
-              </div>
-
-              <!-- ▼ 活動名 -->
-              <h2 class="profile-name">ころちゃんねる。</h2>
-              <p class="profile-role">LIVE2D MODELER &amp; STREAM CREATOR</p>
-
-              <!-- ▼ 自己紹介文（後から自由に書き換えてください） -->
-              <div class="profile-bio">
-                はじめまして！「ころちゃんねる。」です。<br>
-                Live2Dモデリング・VTuber向けモデル制作・配信クリエイティブを中心に活動しています。<br>
-                PNG一枚の立ち絵からのパーツ分けや、配信で映える自然な表情・揺れ表現まで、丁寧かつリーズナブルにお手伝いします！
-              </div>
-            </div>
-          </div>
+          <!-- ▼ キャッチコピー（料金プランと同じ書体・大きさ・装飾に統一） -->
+          <p class="banner-catch">
+            <span class="text-glow-pink" style="color:var(--pink);">とにかく安くすませたい方！</span><br>
+            実績が少ない私たちだから出来ることがあります…<br>
+            <span class="gradient-text">リーズナブルにすること！！！</span>
+          </p>
+          <p class="banner-subcatch" style="margin-bottom:0;">
+            品質は絶対に妥協しません<br>
+            お気軽にご相談ください
+          </p>
         </div>
       </div>
     </section>
@@ -2069,11 +1982,10 @@
           <!-- 【ライト】 -->
           <div class="cyber-card tilt-card plan-card reveal cyber-flash">
             <div class="tilt-glare"></div>
-            <span class="plan-code">LIGHT // 基本価格</span>
+            <span class="plan-code">LIGHT // 基本プラン</span>
             <h4 class="plan-name">ライト</h4>
             <div class="plan-price">
-              <span class="num">19,800</span>
-              <span>円</span>
+              <span class="num">応相談</span>
             </div>
             <p class="plan-desc">
               バストアップで配信を始めたい方へ。瞬き・視線移動・眉・口パク・顔の上下左右・簡易的な髪揺れを設定します。
@@ -2088,11 +2000,10 @@
           <div class="cyber-card tilt-card plan-card is-recommend reveal cyber-flash">
             <div class="tilt-glare"></div>
             <div class="recommend-badge">★ RECOMMEND</div>
-            <span class="plan-code" style="margin-top:8px;">STANDARD // ＋20,000円</span>
+            <span class="plan-code" style="margin-top:8px;">STANDARD // おすすめ</span>
             <h4 class="plan-name">スタンダード</h4>
             <div class="plan-price">
-              <span class="num">39,800</span>
-              <span>円</span>
+              <span class="num">応相談</span>
             </div>
             <p class="plan-desc">
               ライトに加えて、細かなパーツ分け、左右独立ウインク、あいうえおのリップシンク、毛束ごとの物理演算、衣装・アクセサリーの揺れ、表情差分3種類に対応。
@@ -2106,11 +2017,10 @@
           <!-- 【プレミアム】 -->
           <div class="cyber-card tilt-card plan-card is-premium reveal cyber-flash">
             <div class="tilt-glare"></div>
-            <span class="plan-code">PREMIUM // ＋50,000円</span>
+            <span class="plan-code">PREMIUM // フルサポート</span>
             <h4 class="plan-name">プレミアム</h4>
             <div class="plan-price">
-              <span class="num">69,800</span>
-              <span>円</span>
+              <span class="num">応相談</span>
             </div>
             <p class="plan-desc">
               スタンダードに加えて、原画に合わせた個別の描き直し、高可動モデリング、アクセサリーの着脱、VTube Studioの導入サポート付き。
@@ -2128,10 +2038,10 @@
           <div class="cyber-card info-box reveal">
             <h4 class="info-box-title">▸ 有料オプションについて</h4>
             <p>
-              基本価格は<strong style="color:#fff;">ライト（19,800円）</strong>です。ご希望に応じて以下のいずれかに変更できます。<br>
-              ・スタンダード：＋20,000円（合計39,800円）<br>
-              ・プレミアム：＋50,000円（合計69,800円）<br>
-              ※上記の変更は併用できません。
+              基本プランは<strong style="color:#fff;">ライト（応相談）</strong>です。ご希望に応じて以下のいずれかに変更できます。<br>
+              ・スタンダード：応相談<br>
+              ・プレミアム：応相談<br>
+              ※上記の変更は併用できません。原画とご希望内容に合わせてお見積もりいたします。
             </p>
           </div>
 
@@ -2405,14 +2315,62 @@
     </section>
 
     <!-- ======================================================================
-         9. リンク集 (LINKS)
+         9. リンク集 (LINKS) ※一番上にプロフィールカードを配置
          ====================================================================== -->
     <section id="links">
       <div class="container">
         <div class="section-header reveal">
-          <p class="section-eyebrow">05 // LINKS &amp; CONTACT</p>
+          <p class="section-eyebrow">05 // PROFILE &amp; LINKS</p>
           <h2 class="section-title">リンク集</h2>
           <div class="section-bar"></div>
+        </div>
+
+        <!-- ころちゃんねる。プロフィールカード（リンク集の一番上に配置） -->
+        <div class="cyber-card tilt-card links-profile-card reveal cyber-flash">
+          <div class="tilt-glare"></div>
+
+          <!-- ▼ プロフィールアイコン画像（images/icon.png を参照。読み込み失敗時はSVGフォールバック） -->
+          <div class="hex-avatar-wrap">
+            <div class="hex-frame">
+              <div class="hex-inner">
+                <img
+                  src="images/icon.png"
+                  alt="ころちゃんねる。"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                >
+                <div style="display:none; width:100%; height:100%; align-items:center; justify-content:center; background:#0b1026;">
+                  <svg width="100" height="100" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="60" cy="46" r="22" stroke="url(#heroGrad)" stroke-width="3" fill="rgba(0,243,255,0.12)"/>
+                    <path d="M24 102C24 82 40 72 60 72C80 72 96 82 96 102" stroke="url(#heroGrad)" stroke-width="3" stroke-linecap="round" fill="rgba(255,42,133,0.12)"/>
+                    <path d="M36 28L44 16L52 24" stroke="#00f3ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M84 28L76 16L68 24" stroke="#ff2a85" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="52" cy="46" r="3" fill="#00f3ff"/>
+                    <circle cx="68" cy="46" r="3" fill="#ff2a85"/>
+                    <defs>
+                      <linearGradient id="heroGrad" x1="20" y1="20" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#00f3ff"/>
+                        <stop offset="1" stop-color="#ff2a85"/>
+                      </linearGradient>
+                    </defs>
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <span class="avatar-badge">CREATOR // ONLINE</span>
+          </div>
+
+          <div class="links-profile-info">
+            <!-- ▼ 活動名 -->
+            <h3 class="profile-name">ころちゃんねる。</h3>
+            <p class="profile-role">LIVE2D MODELER &amp; STREAM CREATOR</p>
+
+            <!-- ▼ 自己紹介文（後から自由に書き換えてください） -->
+            <div class="profile-bio">
+              はじめまして！「ころちゃんねる。」です。<br>
+              Live2Dモデリング・VTuber向けモデル制作・配信クリエイティブを中心に活動しています。<br>
+              PNG一枚の立ち絵からのパーツ分けや、配信で映える自然な表情・揺れ表現まで、丁寧かつリーズナブルにお手伝いします！
+            </div>
+          </div>
         </div>
 
         <!-- ▼ 各リンクの href="https://..." をご自身のURLに書き換えてご利用ください -->
@@ -2505,7 +2463,7 @@
   </div>
 
   <!-- ========================================================================
-       9. JavaScript（5大動的演出・スライダー・モーダル・コピー機能）
+       9. JavaScript（動的演出・スライダー・モーダル・コピー機能）
        ======================================================================== -->
   <script>
     (function () {
@@ -2601,7 +2559,7 @@
         function drawBackdrop() {
           ctx.clearRect(0, 0, cw, ch);
 
-          // 滑らかに降るネオン・データストリーム（スクエアノイズを解消）
+          // 滑らかに降るネオン・データストリーム
           ctx.lineCap = 'round';
           for (let i = 0; i < streams.length; i++) {
             const s = streams[i];
