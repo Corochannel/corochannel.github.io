@@ -251,33 +251,33 @@
           <p class="font-orbitron text-cyber-cyan text-xs sm:text-sm tracking-[0.25em] mb-2">01 // PROFILE</p>
           <h2 class="text-2xl sm:text-4xl font-bold text-white">プロフィール</h2>
           <div class="w-16 h-1 bg-gradient-to-r from-cyber-cyan to-cyber-pink mx-auto mt-4 rounded-full"></div>
-        </div>
-
-        <div class="cyber-card rounded-2xl p-6 sm:p-10">
-          <div class="flex flex-col md:flex-row items-center gap-8 md:gap-12">
-            <!-- ▼ アイコン枠（画像に差し替える場合は、下のコメントを参考にしてください） -->
+            <!-- ▼ アイコン枠（images/icon.png を読み込みます） -->
             <div class="relative flex-shrink-0">
               <div class="w-44 h-44 sm:w-52 sm:h-52 p-1 bg-gradient-to-br from-cyber-cyan via-cyber-purple to-cyber-pink hex-frame shadow-[0_0_25px_rgba(0,243,255,0.4)]">
                 <div class="w-full h-full bg-[#0b1026] hex-frame flex items-center justify-center overflow-hidden relative">
-                  <!--
-                    【アイコン画像の差し替え方法】
-                    リポジトリに icon.png などの画像をアップロードし、下のSVGを消して次の1行を有効にしてください：
-                    <img src="./icon.png" alt="ころちゃんねる。" class="w-full h-full object-cover">
-                  -->
-                  <svg class="w-28 h-28 text-cyber-cyan/90" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <circle cx="60" cy="46" r="22" stroke="url(#grad1)" stroke-width="3" fill="rgba(0,243,255,0.1)"/>
-                    <path d="M24 102C24 82 40 72 60 72C80 72 96 82 96 102" stroke="url(#grad1)" stroke-width="3" stroke-linecap="round" fill="rgba(255,42,133,0.1)"/>
-                    <path d="M36 28L44 16L52 24" stroke="#00f3ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M84 28L76 16L68 24" stroke="#ff2a85" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    <circle cx="52" cy="46" r="3" fill="#00f3ff"/>
-                    <circle cx="68" cy="46" r="3" fill="#ff2a85"/>
-                    <defs>
-                      <linearGradient id="grad1" x1="20" y1="20" x2="100" y2="100" gradientUnits="userSpaceOnUse">
-                        <stop stop-color="#00f3ff"/>
-                        <stop offset="1" stop-color="#ff2a85"/>
-                      </linearGradient>
-                    </defs>
-                  </svg>
+                  <!-- プロフィールアイコン画像（読み込み失敗時は下のサイバー風アイコンを表示） -->
+                  <img
+                    src="images/icon.png"
+                    alt="ころちゃんねる。"
+                    class="w-full h-full object-cover"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                  >
+                  <div class="hidden w-full h-full items-center justify-center bg-[#0b1026]">
+                    <svg class="w-28 h-28 text-cyber-cyan/90" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <circle cx="60" cy="46" r="22" stroke="url(#grad1)" stroke-width="3" fill="rgba(0,243,255,0.1)"/>
+                      <path d="M24 102C24 82 40 72 60 72C80 72 96 82 96 102" stroke="url(#grad1)" stroke-width="3" stroke-linecap="round" fill="rgba(255,42,133,0.1)"/>
+                      <path d="M36 28L44 16L52 24" stroke="#00f3ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M84 28L76 16L68 24" stroke="#ff2a85" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                      <circle cx="52" cy="46" r="3" fill="#00f3ff"/>
+                      <circle cx="68" cy="46" r="3" fill="#ff2a85"/>
+                      <defs>
+                        <linearGradient id="grad1" x1="20" y1="20" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+                          <stop stop-color="#00f3ff"/>
+                          <stop offset="1" stop-color="#ff2a85"/>
+                        </linearGradient>
+                      </defs>
+                    </svg>
+                  </div>
                 </div>
               </div>
               <span class="absolute -bottom-2 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-[#070914] border border-cyber-cyan/60 text-[11px] font-orbitron text-cyber-cyan tracking-wider whitespace-nowrap">
@@ -496,7 +496,7 @@
        ========================================= -->
   <footer class="relative z-10 border-t border-cyber-cyan/20 bg-[#050710]/90 py-8 px-4 text-center">
     <p class="font-orbitron text-xs text-slate-400 tracking-wider">
-      &copy; 2026 ころちゃんねる。
+      &copy; ころちゃんねる。 All Rights Reserved.
     </p>
   </footer>
 
@@ -534,11 +534,11 @@
     /**
      * ▼ 作品データの編集エリア
      * ------------------------------------------------------------
-     * 作品を差し替えるときは、以下の worksData の中身を編集してください。
+     * 作品を編集・追加するときは、以下の worksData の中身を書き換えてください。
      *
-     * 【画像を表示したい場合】
-     *   imageUrl: './images/work01.jpg' のようにファイルパスを指定してください。
-     *   空文字 ('') のままだと、サイバー風のプレースホルダーが表示されます。
+     * 【作品の追加方法】
+     *   { ... }, のブロックをコピーして下に増やし、id・title・category・imageUrl などを変更します。
+     *   category は 'イラスト' / 'Live2D' / '動画' のいずれかにすると、上部のフィルターボタンと連動します。
      *
      * 【YouTube動画を埋め込みたい場合】
      *   youtubeId: '動画ID'（例: https://youtu.be/dQw4w9WgXcQ なら 'dQw4w9WgXcQ'）
@@ -548,63 +548,33 @@
     const worksData = [
       {
         id: 1,
-        title: '近未来都市ダンスMV（サンプル）',
-        category: '動画',
+        title: '全員集合',
+        category: 'イラスト', // 'イラスト' / 'Live2D' / '動画' から選択
         date: '2026.12',
-        description: 'オリジナルキャラクターがネオン輝く近未来都市で軽快な音楽にのせて踊るショート映像作品。モーダルにYouTube埋め込みを設定することも可能です。',
-        imageUrl: '', // 例: './images/dance_mv.jpg'
-        youtubeId: '', // 例: 'dQw4w9WgXcQ'
+        description: 'オリジナルキャラクターたちが勢ぞろいした集合作品。（※説明文は自由に書き換えてください）',
+        imageUrl: 'images/work1.jfif',
+        youtubeId: '',
         gradient: 'from-cyan-500/30 via-purple-600/30 to-pink-500/30'
       },
       {
         id: 2,
-        title: 'サイバー猫耳モデル Live2D（サンプル）',
-        category: 'Live2D',
-        date: '2026.11',
-        description: 'ツインテールやネオン装飾の揺れもの表現にこだわったLive2Dモデル。配信での表情差分やホログラムエフェクト切り替えに対応しています。',
-        imageUrl: '',
+        title: 'Cedex',
+        category: 'イラスト', // 'イラスト' / 'Live2D' / '動画' から選択
+        date: '2026.12',
+        description: '「Cedex」のビジュアル作品。（※説明文は自由に書き換えてください）',
+        imageUrl: 'images/work2.jfif',
         youtubeId: '',
         gradient: 'from-pink-500/30 via-fuchsia-600/30 to-indigo-600/30'
       },
       {
         id: 3,
-        title: 'ネオンシティ立ち絵イラスト（サンプル）',
-        category: 'イラスト',
-        date: '2026.10',
-        description: 'サイバーパンク衣装をモチーフにしたキャラクター立ち絵。クリア素材のスカートや発光するブーツの質感を丁寧に描き込みました。',
-        imageUrl: '',
+        title: 'RoseImp',
+        category: 'イラスト', // 'イラスト' / 'Live2D' / '動画' から選択
+        date: '2026.12',
+        description: '「RoseImp」のビジュアル作品。（※説明文は自由に書き換えてください）',
+        imageUrl: 'images/work3.jfif',
         youtubeId: '',
         gradient: 'from-blue-500/30 via-cyan-500/30 to-emerald-400/30'
-      },
-      {
-        id: 4,
-        title: 'チャンネルOPアニメーション（サンプル）',
-        category: '動画',
-        date: '2026.09',
-        description: '配信や動画の冒頭を飾るサイバー風オープニング映像。グリッチエフェクトと軽快なサウンドでチャンネルの世界観を演出します。',
-        imageUrl: '',
-        youtubeId: '',
-        gradient: 'from-purple-600/30 via-pink-500/30 to-amber-500/20'
-      },
-      {
-        id: 5,
-        title: 'SDキャラクタースタンプ集（サンプル）',
-        category: 'イラスト',
-        date: '2026.08',
-        description: '配信コメントやSNSで使いやすいデフォルメ（SD）キャラクターのスタンプ・アイコンセット。ポップで視認性の高い配色に仕上げました。',
-        imageUrl: '',
-        youtubeId: '',
-        gradient: 'from-cyan-400/30 via-sky-500/30 to-purple-500/30'
-      },
-      {
-        id: 6,
-        title: 'ミニロボマスコット動きテスト（サンプル）',
-        category: 'Live2D',
-        date: '2026.07',
-        description: 'キャラクターの隣に浮かぶ小型ロボットマスコットのLive2Dアニメーション。表情モニターの切り替えや浮遊モーションを実装しました。',
-        imageUrl: '',
-        youtubeId: '',
-        gradient: 'from-indigo-500/30 via-purple-500/30 to-cyan-400/30'
       }
     ];
 
@@ -640,7 +610,8 @@
         card.setAttribute('aria-label', `${work.title} の詳細を見る`);
 
         const mediaContent = work.imageUrl
-          ? `<img src="${work.imageUrl}" alt="${work.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">`
+          ? `<img src="${work.imageUrl}" alt="${work.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+             <div class="hidden w-full h-full">${createPlaceholderHTML(work)}</div>`
           : createPlaceholderHTML(work);
 
         card.innerHTML = `
@@ -701,7 +672,10 @@
           </iframe>
         `;
       } else if (work.imageUrl) {
-        modalMedia.innerHTML = `<img src="${work.imageUrl}" alt="${work.title}" class="w-full h-full object-contain bg-black">`;
+        modalMedia.innerHTML = `
+          <img src="${work.imageUrl}" alt="${work.title}" class="w-full h-full object-contain bg-black" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="hidden w-full h-full">${createPlaceholderHTML(work)}</div>
+        `;
       } else {
         modalMedia.innerHTML = createPlaceholderHTML(work);
       }
