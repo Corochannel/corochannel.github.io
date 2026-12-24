@@ -1,0 +1,12 @@
+{
+  "Type": "Live2D Expression",
+  "FadeInTime": 0.13,
+  "FadeOutTime": 0.13,
+  "Parameters": [
+    {
+      "Id": "ParamHideGear",
+      "Value": 1.0,
+      "Blend": "Overwrite"
+    }
+  ]
+}

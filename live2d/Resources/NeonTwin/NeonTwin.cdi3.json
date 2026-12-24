@@ -1,0 +1,588 @@
+{
+  "Version": 3,
+  "Parameters": [
+    {
+      "Id": "ParamFxNeutral",
+      "Name": "FxNeutral",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamFxSmile",
+      "Name": "FxSmile",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamFxAngry",
+      "Name": "FxAngry",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamFxCrying",
+      "Name": "FxCrying",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamFxPouting",
+      "Name": "FxPouting",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamFxNervous",
+      "Name": "FxNervous",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamFxFrozen",
+      "Name": "FxFrozen",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamFxBurning",
+      "Name": "FxBurning",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamAngleX",
+      "Name": "AngleX",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamAngleZ",
+      "Name": "AngleZ",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamAngleY",
+      "Name": "AngleY",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamBodyAngleX",
+      "Name": "BodyAngleX",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamBodyAngleY",
+      "Name": "BodyAngleY",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamEyeBallX",
+      "Name": "EyeBallX",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamEyeBallY",
+      "Name": "EyeBallY",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamBrowLY",
+      "Name": "BrowLY",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamBrowRY",
+      "Name": "BrowRY",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamBrowLAngle",
+      "Name": "BrowLAngle",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamBrowRAngle",
+      "Name": "BrowRAngle",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamMouthForm",
+      "Name": "MouthForm",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamEyeLOpen",
+      "Name": "EyeLOpen",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamEyeROpen",
+      "Name": "EyeROpen",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamBreath",
+      "Name": "Breath",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamBounce",
+      "Name": "Bounce",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamEyeSmile",
+      "Name": "EyeSmile",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamCheek",
+      "Name": "Cheek",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamChatter",
+      "Name": "Chatter",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamMouthOpenY",
+      "Name": "MouthOpenY",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamVeinScale",
+      "Name": "VeinScale",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamTearLDrop",
+      "Name": "TearLDrop",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamTearRDrop",
+      "Name": "TearRDrop",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamSweatDrop",
+      "Name": "SweatDrop",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamPuffTravel",
+      "Name": "PuffTravel",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamEmberRise",
+      "Name": "EmberRise",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamTearLAlpha",
+      "Name": "TearLAlpha",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamTearRAlpha",
+      "Name": "TearRAlpha",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamSweatAlpha",
+      "Name": "SweatAlpha",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamPuffAlpha",
+      "Name": "PuffAlpha",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamEmberAlpha",
+      "Name": "EmberAlpha",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamTearShine",
+      "Name": "TearShine",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamDimEyes",
+      "Name": "DimEyes",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamFlameScale",
+      "Name": "FlameScale",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamTrackAngleX",
+      "Name": "VTS AngleX",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamTrackAngleY",
+      "Name": "VTS AngleY",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamTrackAngleZ",
+      "Name": "VTS AngleZ",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamTrackEyeBallX",
+      "Name": "VTS EyeBallX",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamTrackEyeBallY",
+      "Name": "VTS EyeBallY",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamTrackEyeLOpen",
+      "Name": "VTS EyeLOpen",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamTrackEyeROpen",
+      "Name": "VTS EyeROpen",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamA",
+      "Name": "母音 あ",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamI",
+      "Name": "母音 い",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamU",
+      "Name": "母音 う",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamE",
+      "Name": "母音 え",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamO",
+      "Name": "母音 お",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamHairFringe",
+      "Name": "前髪・揺れ",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamHairFringeTip",
+      "Name": "前髪・毛先",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamHairSideL",
+      "Name": "横髪・左",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamHairSideR",
+      "Name": "横髪・右",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamHairTuft",
+      "Name": "アンテナの揺れ",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamHairTuftTip",
+      "Name": "アンテナの先",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamHairPitch",
+      "Name": "髪・上下",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamGustFront",
+      "Name": "風・前髪の浮き",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamGustSweep",
+      "Name": "風・前髪のなびき",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamGustSideL",
+      "Name": "風・左の横髪",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamGustSideR",
+      "Name": "風・右の横髪",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamGustTuft",
+      "Name": "風・ツインテールの毛先",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamFlickerR",
+      "Name": "右目の炎・揺れ",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamFlickerL",
+      "Name": "左目の炎・揺れ",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamFlareR",
+      "Name": "右目の炎・高さ",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamFlareL",
+      "Name": "左目の炎・高さ",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamBagChain",
+      "Name": "水色 右・根元",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamBagLeaf",
+      "Name": "水色 右・先端",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamBlueCordL",
+      "Name": "水色 左・根元",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamBlueCordTipL",
+      "Name": "水色 左・先端",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamPinkCord",
+      "Name": "ピンク 右・根元",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamPinkCordTip",
+      "Name": "ピンク 右・先端",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamPinkCordL",
+      "Name": "ピンク 左・根元",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamPinkCordTipL",
+      "Name": "ピンク 左・先端",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamHideGear",
+      "Name": "ヘッドギアを隠す",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamHideDrone",
+      "Name": "サポートロボを隠す",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamHidePanel",
+      "Name": "ホログラムを隠す",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamHideJacket",
+      "Name": "ジャケットを隠す",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamHideSkirt",
+      "Name": "スカートを隠す",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamHidePhone",
+      "Name": "ヘッドホンを隠す",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamHideDecals",
+      "Name": "頬のシールを隠す",
+      "GroupId": ""
+    },
+    {
+      "Id": "PARAM_GLITCH_INTENSITY",
+      "Name": "ホログラム・強さ",
+      "GroupId": ""
+    },
+    {
+      "Id": "PARAM_GLITCH_RGB_SHIFT",
+      "Name": "ホログラム・色ずれ",
+      "GroupId": ""
+    },
+    {
+      "Id": "PARAM_GLITCH_SEED",
+      "Name": "ホログラム・パターン",
+      "GroupId": ""
+    },
+    {
+      "Id": "PARAM_LENS_REFLECTION_X",
+      "Name": "ホログラム・反射X",
+      "GroupId": ""
+    },
+    {
+      "Id": "PARAM_LENS_REFLECTION_Y",
+      "Name": "ホログラム・反射Y",
+      "GroupId": ""
+    },
+    {
+      "Id": "PARAM_GLITCH_SCAN",
+      "Name": "ホログラム・走査",
+      "GroupId": ""
+    },
+    {
+      "Id": "PARAM_GLITCH_FLASH",
+      "Name": "ホログラム・発光",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamDroneFloat",
+      "Name": "ロボの浮遊",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamDroneDrift",
+      "Name": "ロボの横揺れ",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamOrbit",
+      "Name": "離席中・回転",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamAway",
+      "Name": "離席中・表示",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamEarFlash",
+      "Name": "猫耳の発光",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamPanelSlip",
+      "Name": "ホログラムの水平ずれ",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamPanelGhost",
+      "Name": "ホログラムの色収差",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamPanelDrop",
+      "Name": "ホログラムの明滅",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamRingX",
+      "Name": "手首の光 X",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamRingY",
+      "Name": "手首の光 Y",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamRingDepth",
+      "Name": "手首の光 奥行き",
+      "GroupId": ""
+    },
+    {
+      "Id": "ParamRobotBlink",
+      "Name": "ロボのまばたき",
+      "GroupId": ""
+    }
+  ],
+  "ParameterGroups": [],
+  "Parts": [
+    {
+      "Id": "Part_Angry",
+      "Name": "Angry"
+    },
+    {
+      "Id": "Part_Away",
+      "Name": "Away"
+    },
+    {
+      "Id": "Part_Burning",
+      "Name": "Burning"
+    },
+    {
+      "Id": "Part_Costume",
+      "Name": "Costume"
+    },
+    {
+      "Id": "Part_Crying",
+      "Name": "Crying"
+    },
+    {
+      "Id": "Part_EyeL",
+      "Name": "EyeL"
+    },
+    {
+      "Id": "Part_EyeR",
+      "Name": "EyeR"
+    },
+    {
+      "Id": "Part_Face",
+      "Name": "Face"
+    },
+    {
+      "Id": "Part_Frozen",
+      "Name": "Frozen"
+    },
+    {
+      "Id": "Part_Holo",
+      "Name": "Holo"
+    },
+    {
+      "Id": "Part_Movement",
+      "Name": "Movement"
+    },
+    {
+      "Id": "Part_Nervous",
+      "Name": "Nervous"
+    },
+    {
+      "Id": "Part_Pouting",
+      "Name": "Pouting"
+    },
+    {
+      "Id": "Part_Smile",
+      "Name": "Smile"
+    },
+    {
+      "Id": "Part_Speech",
+      "Name": "Speech"
+    }
+  ]
+}

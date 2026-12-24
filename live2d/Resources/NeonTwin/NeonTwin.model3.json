@@ -1,0 +1,193 @@
+{
+  "Version": 3,
+  "FileReferences": {
+    "Moc": "NeonTwin.moc3",
+    "Textures": [
+      "NeonTwin.0.png",
+      "NeonTwin.1.png",
+      "Lips.png",
+      "Away.png"
+    ],
+    "DisplayInfo": "NeonTwin.cdi3.json",
+    "Expressions": [
+      {
+        "Name": "Neutral",
+        "File": "Neutral.exp3.json"
+      },
+      {
+        "Name": "Smile",
+        "File": "Smile.exp3.json"
+      },
+      {
+        "Name": "Angry",
+        "File": "Angry.exp3.json"
+      },
+      {
+        "Name": "Crying",
+        "File": "Crying.exp3.json"
+      },
+      {
+        "Name": "Pouting",
+        "File": "Pouting.exp3.json"
+      },
+      {
+        "Name": "Nervous",
+        "File": "Nervous.exp3.json"
+      },
+      {
+        "Name": "Frozen",
+        "File": "Frozen.exp3.json"
+      },
+      {
+        "Name": "Burning",
+        "File": "Burning.exp3.json"
+      },
+      {
+        "Name": "GearOff",
+        "File": "GearOff.exp3.json"
+      },
+      {
+        "Name": "DroneOff",
+        "File": "DroneOff.exp3.json"
+      },
+      {
+        "Name": "PanelOff",
+        "File": "PanelOff.exp3.json"
+      },
+      {
+        "Name": "JacketOff",
+        "File": "JacketOff.exp3.json"
+      },
+      {
+        "Name": "SkirtOff",
+        "File": "SkirtOff.exp3.json"
+      },
+      {
+        "Name": "PhoneOff",
+        "File": "PhoneOff.exp3.json"
+      },
+      {
+        "Name": "DecalsOff",
+        "File": "DecalsOff.exp3.json"
+      }
+    ],
+    "Motions": {
+      "Idle": [
+        {
+          "File": "Neutral.motion3.json",
+          "FadeInTime": 0.12,
+          "FadeOutTime": 0.12
+        }
+      ],
+      "Smile": [
+        {
+          "File": "Smile.motion3.json",
+          "FadeInTime": 0.12,
+          "FadeOutTime": 0.12
+        }
+      ],
+      "Angry": [
+        {
+          "File": "Angry.motion3.json",
+          "FadeInTime": 0.12,
+          "FadeOutTime": 0.12
+        }
+      ],
+      "Crying": [
+        {
+          "File": "Crying.motion3.json",
+          "FadeInTime": 0.12,
+          "FadeOutTime": 0.12
+        }
+      ],
+      "Pouting": [
+        {
+          "File": "Pouting.motion3.json",
+          "FadeInTime": 0.12,
+          "FadeOutTime": 0.12
+        }
+      ],
+      "Nervous": [
+        {
+          "File": "Nervous.motion3.json",
+          "FadeInTime": 0.12,
+          "FadeOutTime": 0.12
+        }
+      ],
+      "Frozen": [
+        {
+          "File": "Frozen.motion3.json",
+          "FadeInTime": 0.12,
+          "FadeOutTime": 0.12
+        }
+      ],
+      "Burning": [
+        {
+          "File": "Burning.motion3.json",
+          "FadeInTime": 0.12,
+          "FadeOutTime": 0.12
+        }
+      ],
+      "AwayIdle": [
+        {
+          "File": "AwayIdle.motion3.json",
+          "FadeInTime": 0.13,
+          "FadeOutTime": 0.13
+        }
+      ],
+      "Reset": [
+        {
+          "File": "Reset.motion3.json",
+          "FadeInTime": 0.13,
+          "FadeOutTime": 0.13
+        }
+      ],
+      "ear_flash": [
+        {
+          "File": "ear_flash.motion3.json",
+          "FadeInTime": 0,
+          "FadeOutTime": 0
+        }
+      ],
+      "hologram_glitch": [
+        {
+          "File": "hologram_glitch.motion3.json",
+          "FadeInTime": 0,
+          "FadeOutTime": 0
+        }
+      ],
+      "ring_spin": [
+        {
+          "File": "ring_spin.motion3.json",
+          "FadeInTime": 0,
+          "FadeOutTime": 0
+        }
+      ],
+      "robot_blink": [
+        {
+          "File": "robot_blink.motion3.json",
+          "FadeInTime": 0,
+          "FadeOutTime": 0
+        }
+      ]
+    },
+    "Physics": "NeonTwin.physics3.json"
+  },
+  "Groups": [
+    {
+      "Target": "Parameter",
+      "Name": "EyeBlink",
+      "Ids": [
+        "ParamEyeLOpen",
+        "ParamEyeROpen"
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Name": "LipSync",
+      "Ids": [
+        "ParamMouthOpenY"
+      ]
+    }
+  ]
+}
