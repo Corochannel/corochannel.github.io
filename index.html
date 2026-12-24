@@ -169,8 +169,8 @@
       <!-- PC用ナビゲーション -->
       <nav class="hidden md:flex items-center gap-7 text-sm font-medium">
         <a href="#profile" class="text-slate-300 hover:text-cyber-cyan transition-colors font-orbitron tracking-wider">PROFILE</a>
-        <a href="#works" class="text-slate-300 hover:text-cyber-cyan transition-colors font-orbitron tracking-wider">WORKS</a>
-        <a href="#flow" class="text-slate-300 hover:text-cyber-cyan transition-colors font-orbitron tracking-wider">FLOW</a>
+        <a href="#gallery" class="text-slate-300 hover:text-cyber-cyan transition-colors font-orbitron tracking-wider">GALLERY</a>
+        <a href="#commission" class="text-slate-300 hover:text-cyber-cyan transition-colors font-orbitron tracking-wider">COMMISSION</a>
         <a href="#links" class="px-4 py-1.5 rounded-lg border border-cyber-pink/70 text-cyber-pink hover:bg-cyber-pink hover:text-white hover:shadow-[0_0_16px_rgba(255,42,133,0.6)] transition-all font-orbitron tracking-wider">LINKS</a>
       </nav>
 
@@ -188,8 +188,8 @@
     <!-- モバイル用ドロップダウンメニュー -->
     <div id="mobile-menu" class="hidden md:hidden bg-[#0a0f24]/95 backdrop-blur-xl border-b border-cyber-cyan/30 px-6 py-4 space-y-3">
       <a href="#profile" class="mobile-link block py-2 text-slate-200 hover:text-cyber-cyan font-orbitron tracking-wider border-b border-white/5">PROFILE <span class="font-sans text-xs text-slate-400 ml-2">プロフィール</span></a>
-      <a href="#works" class="mobile-link block py-2 text-slate-200 hover:text-cyber-cyan font-orbitron tracking-wider border-b border-white/5">WORKS <span class="font-sans text-xs text-slate-400 ml-2">作品ギャラリー</span></a>
-      <a href="#flow" class="mobile-link block py-2 text-slate-200 hover:text-cyber-cyan font-orbitron tracking-wider border-b border-white/5">FLOW <span class="font-sans text-xs text-slate-400 ml-2">ご依頼の流れ</span></a>
+      <a href="#gallery" class="mobile-link block py-2 text-slate-200 hover:text-cyber-cyan font-orbitron tracking-wider border-b border-white/5">GALLERY <span class="font-sans text-xs text-slate-400 ml-2">作品ギャラリー</span></a>
+      <a href="#commission" class="mobile-link block py-2 text-slate-200 hover:text-cyber-cyan font-orbitron tracking-wider border-b border-white/5">COMMISSION <span class="font-sans text-xs text-slate-400 ml-2">ご依頼・料金プラン</span></a>
       <a href="#links" class="mobile-link block py-2 text-cyber-pink hover:text-white font-orbitron tracking-wider">LINKS <span class="font-sans text-xs text-slate-400 ml-2">リンク・お問い合わせ</span></a>
     </div>
   </header>
@@ -225,14 +225,14 @@
 
         <!-- CTAボタン -->
         <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <a href="#works" class="w-full sm:w-auto px-8 py-3.5 rounded-xl font-bold text-white btn-neon-cyan flex items-center justify-center gap-2">
+          <a href="#gallery" class="w-full sm:w-auto px-8 py-3.5 rounded-xl font-bold text-white btn-neon-cyan flex items-center justify-center gap-2">
             <span>作品を見る</span>
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
             </svg>
           </a>
-          <a href="#flow" class="w-full sm:w-auto px-8 py-3.5 rounded-xl font-bold text-white btn-neon-pink flex items-center justify-center gap-2">
-            <span>ご依頼の流れ</span>
+          <a href="#commission" class="w-full sm:w-auto px-8 py-3.5 rounded-xl font-bold text-white btn-neon-pink flex items-center justify-center gap-2">
+            <span>ご依頼・料金プラン</span>
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
             </svg>
@@ -251,6 +251,11 @@
           <p class="font-orbitron text-cyber-cyan text-xs sm:text-sm tracking-[0.25em] mb-2">01 // PROFILE</p>
           <h2 class="text-2xl sm:text-4xl font-bold text-white">プロフィール</h2>
           <div class="w-16 h-1 bg-gradient-to-r from-cyber-cyan to-cyber-pink mx-auto mt-4 rounded-full"></div>
+        </div>
+
+        <!-- プロフィールカード -->
+        <div class="cyber-card rounded-3xl p-6 sm:p-10">
+          <div class="flex flex-col md:flex-row items-center gap-8 md:gap-12">
             <!-- ▼ アイコン枠（images/icon.png を読み込みます） -->
             <div class="relative flex-shrink-0">
               <div class="w-44 h-44 sm:w-52 sm:h-52 p-1 bg-gradient-to-br from-cyber-cyan via-cyber-purple to-cyber-pink hex-frame shadow-[0_0_25px_rgba(0,243,255,0.4)]">
@@ -316,13 +321,13 @@
     </section>
 
     <!-- =========================================
-         3. 作品ギャラリー (WORKS)
+         3. 作品ギャラリー (GALLERY)
          ========================================= -->
-    <section id="works" class="py-20 px-4 sm:px-6">
+    <section id="gallery" class="py-20 px-4 sm:px-6">
       <div class="max-w-6xl mx-auto">
         <!-- セクション見出し -->
         <div class="text-center mb-10">
-          <p class="font-orbitron text-cyber-cyan text-xs sm:text-sm tracking-[0.25em] mb-2">02 // WORKS</p>
+          <p class="font-orbitron text-cyber-cyan text-xs sm:text-sm tracking-[0.25em] mb-2">02 // GALLERY</p>
           <h2 class="text-2xl sm:text-4xl font-bold text-white">作品ギャラリー</h2>
           <div class="w-16 h-1 bg-gradient-to-r from-cyber-cyan to-cyber-pink mx-auto mt-4 rounded-full"></div>
           <p class="text-slate-400 text-xs sm:text-sm mt-4">カードをクリックすると詳細・拡大表示を確認できます</p>
@@ -352,76 +357,302 @@
     </section>
 
     <!-- =========================================
-         4. ご依頼の流れ (FLOW)
+         4. ご依頼・料金プラン (COMMISSION)
          ========================================= -->
-    <section id="flow" class="py-20 px-4 sm:px-6">
-      <div class="max-w-5xl mx-auto">
+    <section id="commission" class="py-20 px-4 sm:px-6">
+      <div class="max-w-6xl mx-auto">
         <!-- セクション見出し -->
         <div class="text-center mb-12">
-          <p class="font-orbitron text-cyber-cyan text-xs sm:text-sm tracking-[0.25em] mb-2">03 // FLOW</p>
-          <h2 class="text-2xl sm:text-4xl font-bold text-white">ご依頼の流れ</h2>
+          <p class="font-orbitron text-cyber-cyan text-xs sm:text-sm tracking-[0.25em] mb-2">03 // COMMISSION</p>
+          <h2 class="text-2xl sm:text-4xl font-bold text-white">ご依頼・料金プラン</h2>
           <div class="w-16 h-1 bg-gradient-to-r from-cyber-cyan to-cyber-pink mx-auto mt-4 rounded-full"></div>
         </div>
 
-        <!-- 4ステップカード -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
-          <!-- STEP 01 -->
-          <div class="cyber-card rounded-2xl p-6 relative overflow-hidden">
-            <div class="flex items-center gap-3 mb-3">
-              <span class="font-orbitron text-sm font-bold px-3 py-1 rounded-lg bg-cyber-cyan/15 border border-cyber-cyan/50 text-cyber-cyan">STEP 01</span>
-              <h3 class="text-lg font-bold text-white">お問い合わせ・ヒアリング</h3>
-            </div>
-            <p class="text-slate-300 text-sm leading-relaxed">
-              お問い合わせフォームまたはXのDMよりご連絡ください。制作したい内容、イメージ、ご希望の納期・ご予算などをヒアリングいたします。
+        <!-- ▼ 4-1. キャッチコピー＆導入メッセージ（バナーボックス） -->
+        <div class="cyber-card rounded-3xl p-6 sm:p-10 mb-14 border-cyber-pink/40 relative overflow-hidden">
+          <div class="absolute -top-24 -right-24 w-64 h-64 bg-cyber-pink/15 rounded-full blur-3xl pointer-events-none"></div>
+          <div class="absolute -bottom-24 -left-24 w-64 h-64 bg-cyber-cyan/15 rounded-full blur-3xl pointer-events-none"></div>
+
+          <div class="relative z-10 max-w-4xl mx-auto text-center">
+            <span class="inline-block px-4 py-1 rounded-full bg-cyber-pink/15 border border-cyber-pink/50 text-cyber-pink text-xs font-orbitron tracking-widest mb-4">
+              LIVE2D MODELING // ACCEPTING ORDERS
+            </span>
+
+            <h3 class="text-xl sm:text-3xl font-black text-white leading-snug mb-5">
+              <span class="text-glow-pink text-cyber-pink">とにかく安くすませたい方！</span><br>
+              実績がない私だから出来ることがあります、、、<br class="hidden sm:inline">
+              <span class="bg-gradient-to-r from-cyber-cyan via-white to-cyber-pink bg-clip-text text-transparent">リーズナブルにすること！！！</span>
+            </h3>
+
+            <p class="text-base sm:text-lg font-bold text-cyber-cyan mb-6">
+              ですが、品質は絶対に妥協しません。一度、ご連絡ください。
             </p>
+
+            <div class="bg-[#070914]/70 border border-cyber-cyan/25 rounded-2xl p-5 sm:p-6 text-left sm:text-center space-y-3 text-sm sm:text-base text-slate-200 leading-relaxed">
+              <p>
+                手描きの立ち絵が<strong class="text-white">PNG一枚</strong>でも、パーツ分けから<strong class="text-cyber-cyan">VTube Studio用のLive2Dモデリング</strong>までご相談いただけます。
+              </p>
+              <p class="text-slate-300">
+                「雑談配信で自然に話したい」「笑ったときに小さな八重歯を見せたい」など、配信で見せたい表情をひとつ教えてください。<br class="hidden md:inline">
+                原画を見ながら、必要な動きとプランをご提案します。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ▼ 4-2. 料金プラン（3カラム比較カード） -->
+        <div class="mb-14">
+          <div class="text-center mb-8">
+            <h3 class="text-xl sm:text-2xl font-bold text-white flex items-center justify-center gap-2">
+              <span class="font-orbitron text-cyber-cyan text-sm">PLANS //</span>
+              <span>料金プラン</span>
+            </h3>
           </div>
 
-          <!-- STEP 02 -->
-          <div class="cyber-card rounded-2xl p-6 relative overflow-hidden">
-            <div class="flex items-center gap-3 mb-3">
-              <span class="font-orbitron text-sm font-bold px-3 py-1 rounded-lg bg-purple-500/20 border border-purple-400/50 text-purple-300">STEP 02</span>
-              <h3 class="text-lg font-bold text-white">お見積り・ご提案</h3>
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+
+            <!-- 【ライト】プラン -->
+            <div class="cyber-card rounded-2xl p-6 sm:p-7 flex flex-col">
+              <div class="mb-5">
+                <span class="inline-block px-3 py-1 rounded-md bg-cyber-cyan/10 border border-cyber-cyan/40 text-cyber-cyan font-orbitron text-xs tracking-wider mb-3">
+                  LIGHT // 基本価格
+                </span>
+                <h4 class="text-xl font-bold text-white mb-2">ライト</h4>
+                <div class="flex items-baseline gap-1">
+                  <span class="font-orbitron text-3xl sm:text-4xl font-black text-white">19,800</span>
+                  <span class="text-sm text-slate-300 font-bold">円</span>
+                </div>
+              </div>
+
+              <p class="text-sm text-slate-300 leading-relaxed mb-6 flex-1">
+                バストアップで配信を始めたい方へ。瞬き・視線移動・眉・口パク・顔の上下左右・簡易的な髪揺れを設定します。
+              </p>
+
+              <div class="pt-4 border-t border-white/10 space-y-2 text-xs sm:text-sm">
+                <div class="flex items-center justify-between text-slate-300">
+                  <span>修正回数</span>
+                  <span class="font-bold text-cyber-cyan">1回</span>
+                </div>
+                <div class="flex items-center justify-between text-slate-300">
+                  <span>対象範囲</span>
+                  <span class="font-bold text-white">バストアップ</span>
+                </div>
+              </div>
             </div>
-            <p class="text-slate-300 text-sm leading-relaxed">
-              ヒアリング内容をもとに、お見積りとスケジュールをご提示します。内容にご納得いただけましたら、正式なご依頼・制作開始となります。
-            </p>
+
+            <!-- 【スタンダード】プラン（RECOMMEND強調） -->
+            <div class="cyber-card rounded-2xl p-6 sm:p-7 flex flex-col relative border-2 border-cyber-pink/80 shadow-[0_0_30px_rgba(255,42,133,0.22)] lg:-translate-y-2">
+              <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-cyber-pink to-cyber-purple text-white font-orbitron text-[11px] font-bold tracking-widest shadow-[0_0_15px_rgba(255,42,133,0.6)] whitespace-nowrap">
+                ★ RECOMMEND
+              </div>
+
+              <div class="mb-5 pt-2">
+                <span class="inline-block px-3 py-1 rounded-md bg-cyber-pink/15 border border-cyber-pink/50 text-cyber-pink font-orbitron text-xs tracking-wider mb-3">
+                  STANDARD // ＋20,000円
+                </span>
+                <h4 class="text-xl font-bold text-white mb-2">スタンダード</h4>
+                <div class="flex items-baseline gap-1">
+                  <span class="font-orbitron text-3xl sm:text-4xl font-black text-cyber-pink text-glow-pink">39,800</span>
+                  <span class="text-sm text-slate-200 font-bold">円</span>
+                </div>
+              </div>
+
+              <p class="text-sm text-slate-200 leading-relaxed mb-6 flex-1">
+                ライトに加えて、細かなパーツ分け、左右独立ウインク、あいうえおのリップシンク、毛束ごとの物理演算、衣装・アクセサリーの揺れ、表情差分3種類に対応。
+              </p>
+
+              <div class="pt-4 border-t border-cyber-pink/30 space-y-2 text-xs sm:text-sm">
+                <div class="flex items-center justify-between text-slate-200">
+                  <span>表情差分</span>
+                  <span class="font-bold text-cyber-pink">3種類</span>
+                </div>
+                <div class="flex items-center justify-between text-slate-200">
+                  <span>修正回数</span>
+                  <span class="font-bold text-cyber-pink">合計2回</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 【プレミアム】プラン -->
+            <div class="cyber-card rounded-2xl p-6 sm:p-7 flex flex-col border-purple-400/40">
+              <div class="mb-5">
+                <span class="inline-block px-3 py-1 rounded-md bg-purple-500/20 border border-purple-400/50 text-purple-300 font-orbitron text-xs tracking-wider mb-3">
+                  PREMIUM // ＋50,000円
+                </span>
+                <h4 class="text-xl font-bold text-white mb-2">プレミアム</h4>
+                <div class="flex items-baseline gap-1">
+                  <span class="font-orbitron text-3xl sm:text-4xl font-black text-white">69,800</span>
+                  <span class="text-sm text-slate-300 font-bold">円</span>
+                </div>
+              </div>
+
+              <p class="text-sm text-slate-300 leading-relaxed mb-6 flex-1">
+                スタンダードに加えて、原画に合わせた個別の描き直し、高可動モデリング、アクセサリーの着脱、VTube Studioの導入サポート付き。
+              </p>
+
+              <div class="pt-4 border-t border-white/10 space-y-2 text-xs sm:text-sm">
+                <div class="flex items-center justify-between text-slate-300">
+                  <span>表情差分</span>
+                  <span class="font-bold text-purple-300">合計8種類</span>
+                </div>
+                <div class="flex items-center justify-between text-slate-300">
+                  <span>修正回数</span>
+                  <span class="font-bold text-purple-300">合計3回</span>
+                </div>
+                <div class="flex items-center justify-between text-slate-300">
+                  <span>導入サポート</span>
+                  <span class="font-bold text-cyber-cyan">VTube Studio対応</span>
+                </div>
+              </div>
+            </div>
+
           </div>
 
-          <!-- STEP 03 -->
-          <div class="cyber-card rounded-2xl p-6 relative overflow-hidden">
-            <div class="flex items-center gap-3 mb-3">
-              <span class="font-orbitron text-sm font-bold px-3 py-1 rounded-lg bg-cyber-pink/15 border border-cyber-pink/50 text-cyber-pink">STEP 03</span>
-              <h3 class="text-lg font-bold text-white">制作・進捗確認</h3>
+          <!-- プラン補足・有料オプション・納品物 -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-6">
+            <div class="cyber-card rounded-2xl p-5 sm:p-6">
+              <h4 class="text-sm font-bold text-cyber-cyan mb-2.5 flex items-center gap-2">
+                <span class="w-1.5 h-4 bg-cyber-cyan rounded-full"></span>
+                有料オプションについて
+              </h4>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                基本価格は<strong class="text-white">ライト（19,800円）</strong>です。ご希望に応じて以下のいずれかに変更できます。<br>
+                ・スタンダード：＋20,000円（合計39,800円）<br>
+                ・プレミアム：＋50,000円（合計69,800円）<br>
+                <span class="text-slate-400 text-xs">※上記の変更は併用できません。</span>
+              </p>
             </div>
-            <p class="text-slate-300 text-sm leading-relaxed">
-              ラフやテスト版などの節目ごとに進捗を共有いたします。修正のご要望があれば、この段階で細かな調整を行います。
-            </p>
+
+            <div class="cyber-card rounded-2xl p-5 sm:p-6">
+              <h4 class="text-sm font-bold text-cyber-pink mb-2.5 flex items-center gap-2">
+                <span class="w-1.5 h-4 bg-cyber-pink rounded-full"></span>
+                納品物・ご購入前の注意
+              </h4>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                <strong class="text-white">【納品物】</strong>VTube Studio用モデルデータ一式。<br>
+                原画の解像度や髪・衣装の重なりによって対応できる動きが変わります。<strong class="text-cyber-pink">ご購入前に必ずご相談ください。</strong>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ▼ 4-3. 納品までの流れ（5ステップ） -->
+        <div class="mb-14">
+          <div class="text-center mb-8">
+            <h3 class="text-xl sm:text-2xl font-bold text-white flex items-center justify-center gap-2">
+              <span class="font-orbitron text-cyber-cyan text-sm">WORKFLOW //</span>
+              <span>納品までの流れ</span>
+            </h3>
           </div>
 
-          <!-- STEP 04 -->
-          <div class="cyber-card rounded-2xl p-6 relative overflow-hidden">
-            <div class="flex items-center gap-3 mb-3">
-              <span class="font-orbitron text-sm font-bold px-3 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/50 text-emerald-300">STEP 04</span>
-              <h3 class="text-lg font-bold text-white">納品・完了</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-6">
+            <!-- STEP 01 -->
+            <div class="cyber-card rounded-2xl p-5 flex flex-col">
+              <span class="font-orbitron text-xs font-bold text-cyber-cyan tracking-widest mb-2">STEP 01</span>
+              <p class="text-sm font-bold text-white leading-snug">原画・ご希望の確認</p>
             </div>
-            <p class="text-slate-300 text-sm leading-relaxed">
-              最終データをご確認いただき、問題なければ正式に納品完了となります。データ形式や使用上の注意点などもあわせてご案内します。
+            <!-- STEP 02 -->
+            <div class="cyber-card rounded-2xl p-5 flex flex-col">
+              <span class="font-orbitron text-xs font-bold text-purple-300 tracking-widest mb-2">STEP 02</span>
+              <p class="text-sm font-bold text-white leading-snug">制作範囲とお見積もり・納期の合意、ご発注</p>
+            </div>
+            <!-- STEP 03 -->
+            <div class="cyber-card rounded-2xl p-5 flex flex-col">
+              <span class="font-orbitron text-xs font-bold text-cyber-pink tracking-widest mb-2">STEP 03</span>
+              <p class="text-sm font-bold text-white leading-snug">パーツ分け・Live2Dモデリング</p>
+            </div>
+            <!-- STEP 04 -->
+            <div class="cyber-card rounded-2xl p-5 flex flex-col">
+              <span class="font-orbitron text-xs font-bold text-cyber-cyan tracking-widest mb-2">STEP 04</span>
+              <p class="text-sm font-bold text-white leading-snug">動画で動作をご確認いただき、プランに応じて修正</p>
+            </div>
+            <!-- STEP 05 -->
+            <div class="cyber-card rounded-2xl p-5 flex flex-col border-emerald-400/40">
+              <span class="font-orbitron text-xs font-bold text-emerald-300 tracking-widest mb-2">STEP 05</span>
+              <p class="text-sm font-bold text-white leading-snug">VTube Studio用モデル一式を納品</p>
+            </div>
+          </div>
+
+          <!-- 納品時期の補足 -->
+          <div class="cyber-card rounded-2xl p-5 sm:p-6">
+            <h4 class="text-sm font-bold text-white mb-2 flex items-center gap-2">
+              <svg class="w-4 h-4 text-cyber-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+              納品時期の補足
+            </h4>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              制作日数は原画の状態と希望プランに応じ、ご購入前にご相談のうえ決定します。ご希望の配信開始日があれば、最初のご相談時にお知らせください。動作確認と修正の時間を含めて納期をご提案します。
             </p>
           </div>
         </div>
 
-        <!-- 注意事項＆お問い合わせ誘導 -->
-        <div class="cyber-card rounded-2xl p-6 sm:p-8 border-cyber-pink/30 text-center">
-          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-6">
-            ※ スケジュールの空き状況によっては、着手までお時間をいただく場合がございます。<br class="hidden sm:inline">
-            ※ 個人様・企業様問わず、まずはお気軽にご相談ください。
-          </p>
-          <a href="#links" class="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl font-bold text-white btn-neon-pink">
-            <span>お問い合わせ・各種リンクへ</span>
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
-            </svg>
-          </a>
+        <!-- ▼ 4-4. ご購入・ご相談に当たってのお願い＆重要事項 -->
+        <div class="cyber-card rounded-3xl p-6 sm:p-8">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+            <h3 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
+              <span class="font-orbitron text-cyber-cyan text-xs">CHECKLIST //</span>
+              <span>ご購入・ご相談に当たってのお願い</span>
+            </h3>
+
+            <!-- ワンクリック相談テンプレートコピーボタン -->
+            <button id="copy-template-btn" type="button" class="btn-neon-cyan px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-white inline-flex items-center justify-center gap-2 self-start sm:self-auto">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/>
+              </svg>
+              <span>相談テンプレートをコピー</span>
+            </button>
+          </div>
+
+          <!-- コピー完了通知メッセージ -->
+          <div id="copy-feedback" class="hidden mb-4 px-4 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-400/60 text-emerald-300 text-xs sm:text-sm font-bold">
+            ✓ 相談テンプレートをクリップボードにコピーしました！そのままDMやお問い合わせ欄に貼り付けてご利用ください。
+          </div>
+
+          <p class="text-xs sm:text-sm text-slate-300 mb-4">ご相談の際は以下の内容をお知らせください。</p>
+
+          <ul class="space-y-2.5 text-xs sm:text-sm text-slate-200 mb-6 bg-[#070914]/60 border border-white/10 rounded-2xl p-5">
+            <li class="flex items-start gap-2.5">
+              <span class="text-cyber-cyan font-bold">▸</span>
+              <span>立ち絵（PNGまたはPSD）と画像サイズ</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-cyber-cyan font-bold">▸</span>
+              <span>希望プラン、動かしたい部分、表情</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-cyber-cyan font-bold">▸</span>
+              <span>画面に映したい範囲、希望納期、収益化の予定</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-cyber-cyan font-bold">▸</span>
+              <span>立ち絵の制作者と改変・パーツ分け・Live2D化・配信利用の許可の有無</span>
+            </li>
+          </ul>
+
+          <!-- 重要事項（赤いネオン枠で強調） -->
+          <div class="rounded-2xl p-5 bg-red-950/40 border border-red-500/80 shadow-[0_0_20px_rgba(239,68,68,0.25)] mb-7">
+            <div class="flex items-start gap-3">
+              <svg class="w-6 h-6 text-red-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+              </svg>
+              <div>
+                <p class="font-orbitron text-xs font-bold text-red-400 tracking-widest mb-1">IMPORTANT NOTICE</p>
+                <p class="text-xs sm:text-sm font-bold text-red-100 leading-relaxed">
+                  ご自身で描いた作品、または権利者の許可を得た手描き作品が対象です。画像生成AIを使ったイラストはお受けしていません。
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="text-center">
+            <a href="#links" class="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl font-bold text-white btn-neon-pink">
+              <span>お問い合わせ・各種リンクへ</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+              </svg>
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -725,6 +956,39 @@
         if (!mobileMenu.classList.contains('hidden')) toggleMobileMenu();
       });
     });
+
+    // 相談テンプレートのワンクリックコピー機能
+    const copyTemplateBtn = document.getElementById('copy-template-btn');
+    const copyFeedback = document.getElementById('copy-feedback');
+    const commissionTemplateText = `【Live2Dモデリングご相談テンプレート】
+・立ち絵（PNGまたはPSD）と画像サイズ：
+・希望プラン（ライト / スタンダード / プレミアム）：
+・動かしたい部分、表情：
+・画面に映したい範囲：
+・希望納期（配信開始予定日など）：
+・収益化の予定（あり / なし）：
+・立ち絵の制作者と、改変・パーツ分け・Live2D化・配信利用の許可の有無：`;
+
+    if (copyTemplateBtn) {
+      copyTemplateBtn.addEventListener('click', () => {
+        const tempTextarea = document.createElement('textarea');
+        tempTextarea.value = commissionTemplateText;
+        tempTextarea.style.position = 'fixed';
+        tempTextarea.style.opacity = '0';
+        document.body.appendChild(tempTextarea);
+        tempTextarea.select();
+        try {
+          document.execCommand('copy');
+          copyFeedback.classList.remove('hidden');
+          setTimeout(() => {
+            copyFeedback.classList.add('hidden');
+          }, 4000);
+        } catch (err) {
+          console.error('コピーに失敗しました:', err);
+        }
+        document.body.removeChild(tempTextarea);
+      });
+    }
 
     // 初期描画
     renderWorks('all');
