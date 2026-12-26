@@ -967,6 +967,112 @@
     }
 
     /* ==========================================================================
+       TOP スライド（カルーセル・16:9）
+       ========================================================================== */
+    .top-carousel {
+      position: relative;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .tc-viewport {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #050712;
+      overflow: hidden;
+      touch-action: pan-y;
+    }
+
+    .tc-slide {
+      position: absolute;
+      inset: 0;
+      display: block;
+      opacity: 0;
+      transition: opacity 0.7s ease;
+      pointer-events: none;
+    }
+
+    .tc-slide.is-active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .tc-slide img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .tc-arrow {
+      position: absolute;
+      top: 50%;
+      z-index: 3;
+      transform: translateY(-50%);
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 243, 255, 0.6);
+      background: rgba(5, 7, 18, 0.7);
+      color: var(--cyan);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tc-arrow:hover {
+      background: var(--cyan);
+      color: #050712;
+      box-shadow: 0 0 18px rgba(0, 243, 255, 0.65);
+    }
+
+    #tc-prev { left: 14px; }
+    #tc-next { right: 14px; }
+
+    .tc-dots {
+      position: absolute;
+      left: 50%;
+      bottom: 16px;
+      transform: translateX(-50%);
+      z-index: 3;
+      display: flex;
+      gap: 10px;
+    }
+
+    .tc-dot {
+      width: 12px;
+      height: 12px;
+      padding: 0;
+      border-radius: 50%;
+      border: 1px solid var(--cyan);
+      background: rgba(5, 7, 18, 0.6);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tc-dot.is-active {
+      background: var(--pink);
+      border-color: var(--pink);
+      box-shadow: 0 0 10px rgba(255, 42, 133, 0.7);
+    }
+
+    .top-carousel.is-single .tc-arrow,
+    .top-carousel.is-single .tc-dots {
+      display: none;
+    }
+
+    @media (max-width: 640px) {
+      .tc-arrow { width: 36px; height: 36px; font-size: 0.9rem; }
+      #tc-prev { left: 8px; }
+      #tc-next { right: 8px; }
+    }
+
+    /* ==========================================================================
        6. 横スクロール＆自動で流れる作品ギャラリー・スライダー (GALLERY)
        ========================================================================== */
     .gallery-section {
@@ -1910,6 +2016,23 @@
   </div>
 
   <main>
+
+    <!-- ======================================================================
+         TOP スライド（カルーセル・16:9）
+         スライドの追加・差し替えは script 内の SLIDES_DATA を編集してください（3〜10枚を想定）
+         ====================================================================== -->
+    <section id="top-carousel-section" class="top-carousel-section">
+      <div class="container">
+        <div id="top-carousel" class="cyber-card top-carousel reveal" role="region" aria-roledescription="carousel" aria-label="お知らせスライド">
+          <div id="tc-viewport" class="tc-viewport">
+            <!-- JavaScriptで SLIDES_DATA からスライドを自動生成します -->
+          </div>
+          <button type="button" id="tc-prev" class="tc-arrow" aria-label="前のスライドへ">&lt;</button>
+          <button type="button" id="tc-next" class="tc-arrow" aria-label="次のスライドへ">&gt;</button>
+          <div id="tc-dots" class="tc-dots"></div>
+        </div>
+      </div>
+    </section>
 
     <!-- ======================================================================
          4. ヒーローエリア (HERO)
@@ -3090,6 +3213,152 @@
           desc: '黒髪の剣士「Kage」｜振り向くと、結び髪がふわり。和装男子のLive2DモデルPV【VTube Studio対応】'
         }
       ];
+
+      /* ======================================================================
+         0. TOP スライド（カルーセル）
+         SLIDES_DATA を編集するとスライドが増減します（3〜10枚を想定）。
+           image : 16:9 の画像パス（例: 1920×1080）
+           alt   : 画像の説明文
+           link  : 押したときのリンク先（空文字 '' ならリンクなし）
+                   http(s) から始まる外部URLは別タブで開きます
+         ====================================================================== */
+      const SLIDES_DATA = [
+        { image: 'images/slides/slide1.svg', alt: 'お知らせ 1', link: '#commission' },
+        { image: 'images/slides/slide2.svg', alt: 'お知らせ 2', link: '#gallery' },
+        { image: 'images/slides/slide3.svg', alt: 'お知らせ 3', link: '#links' }
+      ];
+
+      const topCarouselSection = document.getElementById('top-carousel-section');
+      const topCarousel = document.getElementById('top-carousel');
+      const tcViewport = document.getElementById('tc-viewport');
+      const tcDots = document.getElementById('tc-dots');
+      const tcPrev = document.getElementById('tc-prev');
+      const tcNext = document.getElementById('tc-next');
+
+      if (topCarouselSection && topCarousel && tcViewport && SLIDES_DATA.length === 0) {
+        topCarouselSection.style.display = 'none';
+      }
+
+      if (topCarousel && tcViewport && tcDots && tcPrev && tcNext && SLIDES_DATA.length > 0) {
+        const tcSlides = [];
+        const tcDotEls = [];
+        const TC_AUTO_MS = 5000;
+        let tcCurrent = 0;
+        let tcTimer = null;
+        let tcHovered = false;
+
+        SLIDES_DATA.forEach(function (item, i) {
+          const hasLink = !!item.link;
+          const slide = document.createElement(hasLink ? 'a' : 'div');
+          slide.className = 'tc-slide';
+          if (hasLink) {
+            slide.href = item.link;
+            if (/^https?:\/\//.test(item.link)) {
+              slide.target = '_blank';
+              slide.rel = 'noopener';
+            }
+          }
+
+          const img = document.createElement('img');
+          img.src = item.image;
+          img.alt = item.alt || '';
+          img.decoding = 'async';
+          img.draggable = false;
+          img.loading = i === 0 ? 'eager' : 'lazy';
+          slide.appendChild(img);
+          tcViewport.appendChild(slide);
+          tcSlides.push(slide);
+
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = 'tc-dot';
+          dot.setAttribute('aria-label', (i + 1) + ' 枚目のスライドを表示');
+          dot.addEventListener('click', function () {
+            tcGoTo(i);
+            tcResetTimer();
+          });
+          tcDots.appendChild(dot);
+          tcDotEls.push(dot);
+        });
+
+        if (tcSlides.length < 2) {
+          topCarousel.classList.add('is-single');
+        }
+
+        function tcGoTo(index) {
+          const total = tcSlides.length;
+          tcCurrent = ((index % total) + total) % total;
+          tcSlides.forEach(function (slide, i) {
+            const active = i === tcCurrent;
+            slide.classList.toggle('is-active', active);
+            slide.setAttribute('aria-hidden', active ? 'false' : 'true');
+            if (slide.tagName === 'A') slide.tabIndex = active ? 0 : -1;
+          });
+          tcDotEls.forEach(function (dot, i) {
+            dot.classList.toggle('is-active', i === tcCurrent);
+          });
+        }
+
+        function tcStartTimer() {
+          tcStopTimer();
+          if (prefersReducedMotion || tcSlides.length < 2) return;
+          tcTimer = window.setInterval(function () {
+            tcGoTo(tcCurrent + 1);
+          }, TC_AUTO_MS);
+        }
+
+        function tcStopTimer() {
+          if (tcTimer) {
+            window.clearInterval(tcTimer);
+            tcTimer = null;
+          }
+        }
+
+        // 操作した後は自動再生を組み直す（カーソルが乗っている間は止めたまま）
+        function tcResetTimer() {
+          tcStopTimer();
+          if (!tcHovered) tcStartTimer();
+        }
+
+        tcPrev.addEventListener('click', function () {
+          tcGoTo(tcCurrent - 1);
+          tcResetTimer();
+        });
+
+        tcNext.addEventListener('click', function () {
+          tcGoTo(tcCurrent + 1);
+          tcResetTimer();
+        });
+
+        topCarousel.addEventListener('mouseenter', function () {
+          tcHovered = true;
+          tcStopTimer();
+        });
+
+        topCarousel.addEventListener('mouseleave', function () {
+          tcHovered = false;
+          tcStartTimer();
+        });
+
+        // スマホ用のスワイプ操作
+        let tcTouchStartX = null;
+        tcViewport.addEventListener('touchstart', function (e) {
+          tcTouchStartX = e.touches[0].clientX;
+        }, { passive: true });
+
+        tcViewport.addEventListener('touchend', function (e) {
+          if (tcTouchStartX === null) return;
+          const dx = e.changedTouches[0].clientX - tcTouchStartX;
+          tcTouchStartX = null;
+          if (Math.abs(dx) > 40) {
+            tcGoTo(tcCurrent + (dx < 0 ? 1 : -1));
+            tcResetTimer();
+          }
+        });
+
+        tcGoTo(0);
+        tcStartTimer();
+      }
 
       const sliderViewport = document.getElementById('slider-viewport');
       const sliderTrack = document.getElementById('slider-track');
