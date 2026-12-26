@@ -992,12 +992,12 @@
       height: 100%;
       display: block;
       opacity: 0;
-      transition: left 0.7s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.4s ease 0.35s;
+      transition: left 0.7s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.7s ease;
       pointer-events: none;
     }
 
     .tc-slide.is-near {
-      opacity: 0.5;
+      opacity: 0.3;
       pointer-events: auto;
     }
 
@@ -3246,9 +3246,9 @@
                    http(s) から始まる外部URLは別タブで開きます
          ====================================================================== */
       const SLIDES_DATA = [
-        { image: 'images/slides/slide1.svg', alt: 'お知らせ 1', link: 'https://x.com/Coro_Channel_' },
-        { image: 'images/slides/slide2.svg', alt: 'お知らせ 2', link: 'https://coro-tools.booth.pm/' },
-        { image: 'images/slides/slide3.svg', alt: 'お知らせ 3', link: 'https://www.youtube.com/channel/UCOyLXoBKHDk5lOmKMDSL0IA' }
+        { image: 'images/slides/slide1.jpg', alt: '公式X：お問い合わせはDMまで', link: 'https://x.com/Coro_Channel_' },
+        { image: 'images/slides/slide2.jpg', alt: 'BOOTHで絶賛販売中', link: 'https://coro-tools.booth.pm/' },
+        { image: 'images/slides/slide3.jpg', alt: '過去作品はYouTubeで', link: 'https://www.youtube.com/channel/UCOyLXoBKHDk5lOmKMDSL0IA' }
       ];
 
       const topCarouselSection = document.getElementById('top-carousel-section');
@@ -3322,17 +3322,22 @@
             let dd = (i - tcCurrent + total) % total;
             if (dd > total / 2) dd -= total;
             const active = dd === 0;
-            // 端をまたぐ移動（左の隣が右の隣へ飛ぶなど）は画面を横切らないよう、透明なままその場に置き、動きが終わってから表示する
+            // 端をまたぐ移動（左の隣が右の隣へ飛ぶなど）は画面を横切らないよう、透明なままその場に置き、少し遅らせてから表示する
             const prevDd = slide.dataset.dd === undefined ? null : Number(slide.dataset.dd);
             slide.dataset.dd = dd;
             if (prevDd === null || Math.abs(dd - prevDd) > 1) {
+              clearTimeout(slide.jumpTimer);
               slide.style.transition = 'none';
               slide.style.opacity = '0';
               slide.style.setProperty('--dd', dd);
               void slide.offsetWidth;
               slide.style.transition = '';
-              slide.style.opacity = '';
+              slide.jumpTimer = setTimeout(function () {
+                slide.style.opacity = '';
+              }, 350);
             } else {
+              clearTimeout(slide.jumpTimer);
+              slide.style.opacity = '';
               slide.style.setProperty('--dd', dd);
             }
             slide.classList.toggle('is-active', active);
