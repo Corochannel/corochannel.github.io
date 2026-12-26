@@ -1043,20 +1043,19 @@
     #tc-next { right: 14px; }
 
     .tc-dots {
-      position: absolute;
-      left: 50%;
-      bottom: 16px;
-      transform: translateX(-50%);
-      z-index: 3;
       display: flex;
+      justify-content: center;
       gap: 10px;
+      margin-top: 12px;
     }
 
     .tc-dot {
-      width: 12px;
-      height: 12px;
+      box-sizing: border-box;
+      width: 32px;
+      height: auto;
+      aspect-ratio: 16 / 4.5;
       padding: 0;
-      border-radius: 50%;
+      border-radius: 999px;
       border: 1px solid var(--cyan);
       background: rgba(5, 7, 18, 0.6);
       cursor: pointer;
@@ -1069,8 +1068,11 @@
       box-shadow: 0 0 10px rgba(255, 42, 133, 0.7);
     }
 
-    .top-carousel.is-single .tc-arrow,
-    .top-carousel.is-single .tc-dots {
+    .top-carousel.is-single .tc-arrow {
+      display: none;
+    }
+
+    .top-carousel.is-single + .tc-dots {
       display: none;
     }
 
@@ -1080,7 +1082,7 @@
 
     .top-carousel-section + .hero-section {
       min-height: 0;
-      padding-top: 40px;
+      padding-top: 20px;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -2050,8 +2052,8 @@
           </div>
           <button type="button" id="tc-prev" class="tc-arrow" aria-label="前のスライドへ">&lt;</button>
           <button type="button" id="tc-next" class="tc-arrow" aria-label="次のスライドへ">&gt;</button>
-          <div id="tc-dots" class="tc-dots"></div>
         </div>
+        <div id="tc-dots" class="tc-dots"></div>
       </div>
     </section>
 
