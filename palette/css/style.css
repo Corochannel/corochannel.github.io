@@ -641,10 +641,8 @@ html:has(dialog[open]) { overflow: hidden; }
 dialog { background: transparent; max-width: none; max-height: none; padding: 5px; border: 0; }
 dialog::backdrop { background: rgb(23 25 57 / .68); }
 dialog form { display: flex; justify-content: end; gap: 10px; margin-bottom: 10px; }
-#zoom { width: auto; border-radius: 25px; padding-inline: 18px; font-size: 14px; font-weight: 700; }
 .image-viewport { max-width: 94vw; max-height: calc(92vh - 55px); max-height: calc(92dvh - 55px); overflow: auto; border-radius: 14px; }
 dialog img { max-width: inherit; max-height: inherit; }
-dialog.full-size img { max-width: none; max-height: none; }
 
 @media (hover:hover) {
   .bar nav a:hover,.how-link:hover,summary:hover,.contact-link:hover { color: var(--accent); }

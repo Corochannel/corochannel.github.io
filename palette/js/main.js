@@ -35,15 +35,6 @@ small.addEventListener("change", () => setMenu(false));
 const preview = document.querySelector("#preview");
 if (typeof preview.showModal === "function") {
   const image = preview.querySelector("img");
-  const viewport = preview.querySelector(".image-viewport");
-  const zoom = document.querySelector("#zoom");
-  function setZoom(fullSize) {
-    preview.classList.toggle("full-size", fullSize);
-    zoom.textContent = fullSize ? "全体を表示" : "原寸で見る";
-    viewport.scrollLeft = (viewport.scrollWidth - viewport.clientWidth) / 2;
-    viewport.scrollTop = 0;
-  }
-  zoom.addEventListener("click", () => setZoom(!preview.classList.contains("full-size")));
   document.querySelectorAll("[data-preview]").forEach((link) => {
     link.setAttribute("aria-haspopup", "dialog");
     link.addEventListener("click", (event) => {
@@ -52,7 +43,6 @@ if (typeof preview.showModal === "function") {
       image.src = link.href;
       image.alt = link.querySelector("img").alt;
       preview.showModal();
-      setZoom(false);
     });
   });
   preview.addEventListener("click", (event) => {
