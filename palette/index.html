@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>パレット｜PCやスマホで、VTube Studioの表情を切り替え</title>
+  <meta name="description" content="パレットはVTube Studio用の非公式操作パネル。PCでクリック、スマホでタップして配信中の表情やポーズを切り替えられます。スマホは専用アプリ不要。Wi-FiとUSB接続に対応しています。">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="パレット｜表情も着替えも　指先ひとつで">
+  <meta property="og:description" content="PCでクリック、スマホでタップ。配信画面を見ながらVTube Studioのホットキーを操作できます。Wi-Fi・USB接続に対応し、スマホには専用アプリ不要です。">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/palette.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">本文へ移動</a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="store-icon" viewBox="0 0 24 24"><path d="M4 8h16l1 11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2ZM8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M13 5h6v6M19 5 9 15M8 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></symbol>
+  </svg>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="#top"><img src="assets/palette.svg" alt="" width="40" height="40">パレット</a>
+      <nav id="menu" aria-label="ページ内メニュー">
+        <a href="#mobile">スマホ連携</a>
+        <a href="#features">PCでの操作</a>
+        <a href="#howto">導入手順</a>
+        <a href="#requirements">動作環境</a>
+        <a href="#faq">よくある質問</a>
+      </nav>
+      <a class="button header-cta" href="https://coro-tools.booth.pm/items/9543038">BOOTHで見る<svg aria-hidden="true"><use href="#external"/></svg></a>
+      <button class="menu-toggle" type="button" hidden aria-label="メニューを開く" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="headline">
+      <div class="wrap hero-inner">
+        <div class="pitch">
+          <div class="compatibility">
+            <div class="platforms">
+              <p class="platform"><svg viewBox="0 0 18 18" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M0 0h8v8H0zm10 0h8v8h-8zM0 10h8v8H0zm10 0h8v8h-8z"/></svg><span>Windows 10 / 11<span class="arch">（64bit・x64）</span> 対応</span></p>
+              <p class="platform"><img src="assets/vts_logo_transparent.png" alt="" width="664" height="666">VTube Studio 対応</p>
+            </div>
+            <p>パレットは非公式ツールです</p>
+          </div>
+          <h1 id="headline">表情も着替えも<br><span><em>指先ひとつ</em>で</span></h1>
+          <p class="intro">PCでクリック！スマホでタップ！<br>パレットは、VTube Studioが非アクティブでも<br>表情を切り替えられる配信者用パネルです</p>
+          <a class="phone-link" href="#mobile">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M10 18.5h4"/></svg>
+            スマホはアプリ不要<span>Wi-Fi・USB接続対応</span>
+            <svg aria-hidden="true"><use href="#arrow"/></svg>
+          </a>
+          <div class="actions">
+            <a class="button primary" href="https://coro-tools.booth.pm/items/9543038"><svg aria-hidden="true"><use href="#store-icon"/></svg>BOOTHで購入・ダウンロード</a>
+            <a class="how-link" href="#demo">デモを見る<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+          <p class="essentials"><span>管理者権限は不要</span><span>VTube Studio は別途必要</span></p>
+        </div>
+        <div class="hero-art">
+          <div class="orbit" aria-hidden="true"></div>
+          <div class="live-frame">
+            <div class="monitor-stand" aria-hidden="true"></div>
+            <div class="monitor-display">
+              <img src="assets/hero-live.webp" width="1536" height="1024" alt="PCモニターの配信画面で、手元の「笑顔」ボタンに合わせてモデルが笑うイメージ" fetchpriority="high">
+            </div>
+            <span aria-hidden="true">LIVE</span>
+            <div class="monitor-chin" aria-hidden="true"></div>
+          </div>
+          <a class="handset" data-preview href="assets/phone.png" aria-label="スマホの操作画面を拡大する">
+            <img src="assets/phone.png" width="780" height="1688" alt="スマホのブラウザにPCと同じボタンが並び、「笑顔」が点灯している画面例" fetchpriority="high">
+          </a>
+          <a class="screen" data-preview href="assets/screenshot.png" aria-label="「笑顔」を選んだPCの操作画面を拡大する">
+            <img src="assets/screenshot.png" width="657" height="1016" alt="PC版パレットで左上の「笑顔」が点灯している画面例" fetchpriority="high">
+          </a>
+          <svg class="hero-marks" viewBox="0 0 560 548" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M-14 136-31 122m32 1-12-28m27 27 2-15" stroke="#ffbb32" stroke-width="7"/>
+            <path transform="translate(1 -7)" d="M520 20q4 22 23 25-19 3-23 25-4-22-23-25 19-3 23-25ZM555 11q2 12 12 13-10 2-12 14-2-12-12-14 10-1 12-13Z" fill="#ffcf43" stroke="white" stroke-width="2.5"/>
+            <g transform="translate(516 437) rotate(-5) scale(.88)">
+              <path d="M0 0 10 48l11-12 12 20 11-6-12-20 16-2Z" stroke="white" stroke-width="9"/>
+              <path d="M0 0 10 48l11-12 12 20 11-6-12-20 16-2Z" fill="#2e3048" stroke="#2e3048" stroke-width="2"/>
+              <path d="m-8-6-10-10m20 7 4-16M-11 6l-17 4" stroke="#6661ed" stroke-width="4.5"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <svg class="wave" viewBox="0 0 1440 72" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="#fff" d="M0 27C235 93 430 31 663 42S1013 91 1440 0V72H0Z"/>
+      </svg>
+    </section>
+
+    <section id="mobile" class="mobile section wrap" aria-labelledby="mobile-heading">
+      <h2 id="mobile-heading" class="decorated"><span>スマホが<wbr><em>手元の操作パネル</em>に</span></h2>
+      <p class="lead">ゲームを開いたまま、手元で「ウィンク」をタップ。<br>マウスをパレットまで動かさずに、コメントに表情で応えられます。</p>
+      <div class="mobile-grid" id="demo">
+        <div class="demo" data-look="smile">
+          <div class="broadcast" aria-hidden="true">
+            <img class="smile" src="assets/smile.webp" alt="" width="1440" height="810">
+            <img class="wink" src="assets/wink.webp" alt="" width="1440" height="810">
+            <img class="blush" src="assets/blush.webp" alt="" width="1440" height="810">
+            <div class="effects"><span></span><span></span><span></span><span></span></div>
+          </div>
+          <div class="demo-device" role="group" aria-label="スマホの操作デモ。ボタンを押すと上の配信イメージが変わります">
+            <div class="demo-bar"><img src="assets/palette.svg" alt="" width="20" height="20">パレット<span>表示例</span></div>
+            <div class="demo-keys">
+              <button type="button" data-look="smile" aria-pressed="true" disabled><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="var(--stroke)" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"><circle cx="32" cy="32" r="26" fill="var(--lemon)"></circle><path d="M15 37h5m24 0h5" stroke="var(--cheek)" stroke-width="5"></path><path d="M17 31q5-9 10 0m10 0q5-9 10 0"></path><path d="M24 37h16c-1 12-15 12-16 0Z" fill="var(--paper)"></path></g></svg>笑顔</button>
+              <button type="button" data-look="wink" aria-pressed="false" disabled><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="var(--stroke)" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"><circle cx="32" cy="32" r="26" fill="var(--mint)"></circle><path d="M15 37h5m24 0h5" stroke="var(--cheek)" stroke-width="5"></path><path d="m18 26 8 4-8 3m23-5v4" stroke-width="3.7"></path><path d="M26 37q6 7 12 0"></path></g></svg>ウィンク</button>
+              <button type="button" data-look="heart" aria-pressed="false" disabled><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="var(--stroke)" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"><circle cx="32" cy="32" r="26" fill="var(--rose)"></circle><g fill="var(--stroke)"><g transform="translate(21 28)"><path d="M0 8C-16-2-6-10 0-4 6-10 16-2 0 8Z"></path></g><g transform="translate(43 28)"><path d="M0 8C-16-2-6-10 0-4 6-10 16-2 0 8Z"></path></g></g><path d="M26 37q6 7 12 0"></path></g></svg>ハート</button>
+              <button type="button" data-look="blush" aria-pressed="false" disabled><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="var(--stroke)" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"><circle cx="32" cy="32" r="26" fill="var(--peach)"></circle><path d="M17 28q5 5 10 0m10 0q5 5 10 0M29 39q3 3 6 0"></path><path d="m14 38 3-4m2 4 3-4m20 4 3-4m2 4 3-4" stroke="var(--red)" stroke-width="2"></path></g></svg>照れ</button>
+              <button type="button" data-look="sparkle" aria-pressed="false" disabled><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="var(--stroke)" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"><circle cx="32" cy="32" r="26" fill="var(--butter)"></circle><g stroke-width="2" fill="var(--stroke)"><g transform="translate(21 28)"><path d="m0-8 2 5 6 1-4.5 4 1.5 6-5-3-5 3 1.5-6L-8-2l6-1Z"></path></g><g transform="translate(43 28)"><path d="m0-8 2 5 6 1-4.5 4 1.5 6-5-3-5 3 1.5-6L-8-2l6-1Z"></path></g></g><path d="M24 37h16c-1 12-15 12-16 0Z" fill="var(--paper)"></path></g></svg>キラキラ</button>
+            </div>
+            <output aria-live="polite">「笑顔」を表示中</output>
+          </div>
+          <p class="demo-hint" hidden>ボタンを押して、表情の変化を試してみよう</p>
+          <p class="demo-note">配信と操作のイメージです。実際の動きはモデルの設定によって変わります。</p>
+        </div>
+        <div class="pairing">
+          <h3>スマホにアプリは不要です</h3>
+          <p>Windowsのパレットで登録したボタンを、iPhoneやAndroidのブラウザから操作できます。名前やアイコン、点灯状態もPCと同期します。</p>
+          <div class="method">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7a16 16 0 0 1 20 0M5.5 11a10.5 10.5 0 0 1 13 0M9 15a5 5 0 0 1 6 0"/><circle cx="12" cy="19" r="1"/></svg>
+            <div><h4>Wi-Fiでつなぐ</h4><p>スマホをPCと同じ自宅のルーターに接続します。PC側は有線LANでも使えます。</p></div>
+          </div>
+          <div class="method">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8V2h8v6M6 8h12v6l-3 3H9l-3-3zM12 17v5M11 5v1m2-1v1"/></svg>
+            <div><h4>USBケーブルでつなぐ</h4><p>データ通信対応のケーブルでPCに接続。Androidは「USBテザリング」、iPhoneは「インターネット共有」をオンにします。</p></div>
+          </div>
+          <p class="pair-step">PCの歯車から<b>「スマホ連携」</b>を開き、接続方法と接続先を選択。「QRコードを表示」を押し、スマホで読み取ってブラウザで開きます。QRコードは配信に映さないでください。</p>
+          <a class="how-link" href="#phone-faq">USB接続の注意点を見る<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="features section wrap" aria-labelledby="feature-heading">
+      <h2 id="feature-heading" class="decorated"><span>PCではゲーム画面や<wbr>コメントを見ながら操作</span></h2>
+      <div class="scenes">
+        <article>
+          <a data-preview href="assets/obs.webp" aria-label="OBSに重ねた画面例を拡大する">
+            <img src="assets/obs.webp" width="1440" height="810" alt="OBSの右側にパレットを最前面で置き、左側のプレビューで笑顔を確認する配置例">
+          </a>
+          <h3>OBSを開いたまま、笑顔でごあいさつ</h3>
+          <p>パレットを「最前面」にして、OBSのプレビューの横へ。配信の様子を確認しながら「笑顔」を押せます。</p>
+        </article>
+        <article>
+          <a data-preview href="assets/fps.webp" aria-label="FPSのゲーム画面に重ねた配置例を拡大する">
+            <img src="assets/fps.webp" width="1440" height="810" alt="FPSのゲーム画面の左下にパレットのボタンを5つ横に並べ、ウィンクを選んだ例">
+          </a>
+          <h3>配信映像のすみに、よく使う表情だけ</h3>
+          <p>5列×1行で「最前面」と「コンパクト」をオンに。ウィンドウ表示のゲームに重ねれば、照準を隠さず表情を選べます。</p>
+        </article>
+      </div>
+      <p class="capture-note">画像は配信者のモニターでの配置例です。OBSの「画面キャプチャ」ではパレットも映ります。映したくないときは「ウィンドウキャプチャ」で対象を選び、配信前にプレビューを確認してください。</p>
+      <h3 class="feature-title">自分の配信に合わせてカスタマイズ</h3>
+      <ul class="feature-grid">
+        <li>
+          <img src="assets/keys.svg" alt="" width="124" height="96">
+          <h3>最大20個の<wbr>ボタンで操作</h3>
+          <p>最初は2列×5段の10個。5・10・15・20個から表示数を選び、よく使う表情やポーズを並べられます。</p>
+        </li>
+        <li>
+          <img src="assets/pin.svg" alt="" width="124" height="96">
+          <h3>いつでも最前面に</h3>
+          <p>「最前面」をオンにすれば、コメントを読んでいる間もパレットが手前に残ります。</p>
+        </li>
+        <li>
+          <img src="assets/move.svg" alt="" width="124" height="96">
+          <h3>ドラッグで移動</h3>
+          <p>上部をドラッグして、ゲーム画面を隠さない位置へ。次に起動したときも同じ場所に開きます。</p>
+        </li>
+        <li>
+          <img src="assets/edit.svg" alt="" width="124" height="96">
+          <h3>ボタン名を自由に変更</h3>
+          <p>ボタンを右クリックして、名前やアイコンを変更。「決めポーズ」など、見慣れた呼び方で探せます。</p>
+        </li>
+      </ul>
+    </section>
+
+    <section id="howto" class="how section" aria-labelledby="how-heading">
+      <div class="wrap">
+        <h2 id="how-heading" class="decorated">使い方は3ステップ</h2>
+        <ol class="steps">
+          <li>
+            <span class="number" aria-hidden="true">1</span>
+            <h3>パレットをインストール</h3>
+            <p>BOOTHからダウンロードしたZIPを右クリックして「すべて展開」を選び、中のインストーラーを開きます。</p>
+          </li>
+          <li>
+            <span class="number" aria-hidden="true">2</span>
+            <h3>VTSでプラグインを許可</h3>
+            <p>VTube Studio（VTS）でモデルを開き、設定でプラグインAPIをオンにします。初回は「パレット」の接続を許可してください。</p>
+          </li>
+          <li>
+            <span class="number" aria-hidden="true">3</span>
+            <h3>登録したボタンを押す</h3>
+            <p>「接続済み」になったら「ホットキーを選ぶ」から表情を登録。PCでクリックするか、<a href="#mobile">スマホを連携</a>してタップします。</p>
+          </li>
+        </ol>
+        <p class="tip"><b>ヒント</b>初期のボタンは見本です。まずはVTSでモデルに設定したホットキーを1つ選んでみてください。</p>
+      </div>
+    </section>
+
+    <section id="requirements" class="requirements section narrow" aria-labelledby="requirements-heading">
+      <h2 id="requirements-heading" class="decorated">動作環境</h2>
+      <dl>
+        <div><dt>対応OS</dt><dd>Windows 10 / 11（64bit・x64）<small>ARM版・32bit版は対象外です。</small></dd></div>
+        <div><dt>必要なソフト</dt><dd><span class="software"><img src="assets/vts_logo_transparent.png" alt="" width="664" height="666">Windows版 VTube Studio</span><small>別途インストールし、モデルとホットキーをご用意ください。</small></dd></div>
+        <div><dt>インストール権限</dt><dd>管理者権限は不要です。<small>現在のWindowsユーザーだけにインストールされます。</small></dd></div>
+        <div><dt>スマホ連携（任意）</dt><dd>iPhone・Androidのブラウザ<small>同じルーターにつないだWi-Fi、またはUSB接続共有を使います。スマホだけでは動作しません。</small></dd></div>
+      </dl>
+    </section>
+
+    <section id="download" class="download" aria-labelledby="download-heading">
+      <div class="wrap">
+        <img src="assets/palette.svg" width="58" height="58" alt="">
+        <h2 id="download-heading">パレットをダウンロード</h2>
+        <p>Windows 10 / 11（64bit・x64）用</p>
+        <a class="button primary" href="https://coro-tools.booth.pm/items/9543038"><svg aria-hidden="true"><use href="#store-icon"/></svg>BOOTHで購入・ダウンロード</a>
+        <p class="availability">購入済みの方は、BOOTHの「購入履歴」または<br class="mobile-break">「ライブラリ」から再ダウンロードできます。</p>
+      </div>
+    </section>
+
+    <section id="faq" class="faq section narrow" aria-labelledby="faq-heading">
+      <h2 id="faq-heading" class="decorated">よくある質問</h2>
+      <div class="faq-topics" role="group" aria-label="質問の分類" hidden>
+        <button type="button" aria-controls="faq-start" aria-pressed="true">購入・導入</button>
+        <button type="button" aria-controls="faq-panel" aria-pressed="false">配信・設定</button>
+        <button type="button" aria-controls="faq-mobile" aria-pressed="false">スマホ連携</button>
+        <button type="button" aria-controls="faq-help" aria-pressed="false">困ったとき</button>
+      </div>
+      <div class="faq-group" id="faq-start">
+        <h3>購入・導入</h3>
+        <details open>
+          <summary>VTube Studioやモデルも付いていますか？</summary>
+          <p>付属しません。Windows版のVTube Studio（VTS）と、表情や衣装のホットキーを設定したモデルをご用意ください。VTSを起動してパレットと接続しておけば、ゲームなど別のウィンドウが手前にあっても操作できます。</p>
+        </details>
+        <details>
+          <summary>自分のモデルでも着替えはできますか？</summary>
+          <p>VTSで衣装を切り替えるホットキーが使えるモデルなら、その操作をボタンに登録できます。購入前にVTSで着替えを試してみてください。パレットに衣装や表情を新しく作る機能はありません。</p>
+        </details>
+        <details>
+          <summary>Macやスマホだけでも使えますか？</summary>
+          <p>パレット本体はWindows 10 / 11の64bit（x64）用です。Mac、WindowsのARM版・32bit版、スマホ単体では動作しません。スマホはPCと連携して使えます。</p>
+        </details>
+        <details>
+          <summary>スマホや専用の機材を用意する必要はありますか？</summary>
+          <p>PCのマウスだけで操作できます。スマホ連携は任意です。パレットのインストールに管理者権限や開発ツールは必要ありません。</p>
+        </details>
+        <details>
+          <summary>収益化配信や企業案件に使えますか？</summary>
+          <p>パレットは個人・法人ともに収益化配信で使えます。クレジット表記は任意です。VTube Studio 本体の商用・法人利用には別途ライセンス条件があります。モデルや画像の利用条件もご確認ください。</p>
+        </details>
+        <details>
+          <summary>複数のPCで使えますか？ チームで共有できますか？</summary>
+          <p>1ライセンスにつき利用者は1名です。ご本人が管理する複数のPCで使えます。チームで操作する場合は利用者ごとに購入してください。視聴者の購入は不要です。</p>
+        </details>
+      </div>
+      <div class="faq-group" id="faq-panel">
+        <h3>配信・設定</h3>
+        <details open>
+          <summary>最初の10個のボタンはそのまま使えますか？</summary>
+          <p>初期のボタンは見本です。VTSでモデルを開いたら、歯車の「ホットキー一括登録」で使いたい表情を選びます。「登録内容を確認」から「一括登録する」を押し、登録したボタンをクリックしてください。</p>
+        </details>
+        <details>
+          <summary>表情が重なったり、衣装まで戻ったりしませんか？</summary>
+          <p>「笑顔」から「照れ」に切り替えると、対象の固定表情を解除してから次の表情をオンにします。衣装も固定表情として登録すると、解除の対象になる場合があります。配信前に着替えた状態で表情を切り替えてお試しください。</p>
+        </details>
+        <details>
+          <summary>今オンになっている表情はどこで分かりますか？</summary>
+          <p>VTSでオンの固定表情は青紫の枠とチェックで表示されます。小さいボタンではチェックが点に変わります。もう一度押すと解除できます。単発のアニメーションは点灯し続けません。</p>
+        </details>
+        <details>
+          <summary>ボタンの数や並び、アイコンは変えられますか？</summary>
+          <p>歯車の「表示設定」で5・10・15・20個から選び、ドラッグで並べ替えます。ボタンを右クリックすると、名前の編集、標準アイコン100種類からの選択、お手持ちの画像のインポートができます。</p>
+        </details>
+        <details>
+          <summary>雑談とゲーム配信で設定を使い分けられますか？</summary>
+          <p>歯車の「テンプレート設定」で、現在の配置や割り当てに名前を付けて10件まで保存できます。「テンプレート切替」で呼び出せます。「モデル別設定」に登録すると、VTSのモデルに合わせて自動で切り替わります。</p>
+        </details>
+        <details>
+          <summary>OBSの配信にパレットを映さずに使えますか？</summary>
+          <p>OBSの「ウィンドウキャプチャ」で配信したいウィンドウだけを選び、プレビューで確認してください。「画面キャプチャ」で同じモニター全体を取り込むと、パレットや連携用QRコードも映ります。</p>
+        </details>
+      </div>
+      <div class="faq-group" id="faq-mobile">
+        <h3>スマホ連携</h3>
+        <details open>
+          <summary>iPhoneやAndroidにアプリを入れますか？</summary>
+          <p>専用アプリもアカウント登録も不要です。PCの歯車から「スマホ連携」を開き、接続先を選んでQRコードを表示します。2分以内にスマホで読み取り、ブラウザで開いてください。</p>
+        </details>
+        <details>
+          <summary>PCが有線LANでもスマホをWi-Fiでつなげますか？</summary>
+          <p>はい。PCと同じ自宅のルーターにスマホをWi-Fiで接続し、パレットで「Wi-Fi・LAN」を選びます。端末同士が通信できる環境が必要です。公共Wi-Fiやゲスト用の回線は避けてください。</p>
+        </details>
+        <details id="phone-faq">
+          <summary>USB接続には何が必要ですか？</summary>
+          <p>データ通信対応のケーブルと接続共有を使える契約が必要です。Androidは「USBテザリング」、iPhoneは「インターネット共有」をオンにします。iPhoneの場合はWindows側に最新の「Appleデバイス」またはiTunesも必要です。</p>
+        </details>
+        <details>
+          <summary>USB接続中はスマホの通信量を使いますか？</summary>
+          <p>PCのインターネット通信がスマホ回線に切り替わる場合があります。パレットはWindowsの回線設定を変更しません。配信前に接続先とデータ使用量を確認し、終了時は「連携を停止」してスマホの接続共有もオフにしてください。</p>
+        </details>
+        <details>
+          <summary>スマホ側でもボタンを編集できますか？</summary>
+          <p>編集や並べ替えはPCで行います。ボタン名、アイコン、順番、点灯状態はスマホにも反映されます。列数はスマホの画面幅と向きに合わせて変わります。</p>
+        </details>
+        <details>
+          <summary>複数のスマホを同時につなげますか？</summary>
+          <p>操作できるのは最初につないだ1台です。別のスマホに切り替えるときはPCで「連携を停止」を押し、新しいQRコードを表示してください。コードは1回限りで、配信には映さないでください。</p>
+        </details>
+      </div>
+      <div class="faq-group" id="faq-help">
+        <h3>困ったとき</h3>
+        <details open>
+          <summary>VTSを起動していないときはどうなりますか？</summary>
+          <p>パレットは「未接続」と表示し、自動で再接続を試みます。VTSを起動しても接続できない場合は、VTSのプラグインAPIと、歯車の「接続設定」でポート番号を確認してください。許可を拒否した場合は「再認証を申請」からやり直せます。</p>
+        </details>
+        <details>
+          <summary>「接続済み」なのにボタンが反応しません。</summary>
+          <p>まず、今のモデルで該当のホットキーがVTSから動くか確認します。次にパレットの歯車から「割り当てチェック」を開いて「更新」を押します。「！」が付いた項目は一覧から選び直してください。</p>
+        </details>
+        <details>
+          <summary>QRコードを読んでも操作画面が開きません。</summary>
+          <p>Wi-FiではPCと同じルーターにつながっているか、USBではスマホの接続共有がオンか確認します。PCでいったん連携を停止し、接続先を選び直して新しいQRコードを読み取ってください。スマホに「VTS 未接続」と出る場合はPCとVTSの接続をご確認ください。</p>
+        </details>
+        <details>
+          <summary>USBでつないでも接続先にスマホが出ません。</summary>
+          <p>充電専用ケーブルでは接続できません。スマホのロックを解除し、データ通信対応のケーブルでPCに直結します。接続共有をオンにし、数秒待って「接続先を再検索」を押してください。詳しい確認手順は同梱ガイドの17ページにあります。</p>
+        </details>
+        <details>
+          <summary>PCの買い替えやアップデートで設定は引き継げますか？</summary>
+          <p>同じPCではパレットを終了し、同じWindowsユーザーで新版を上書きインストールします。別のPCへは歯車の「設定の移行」で書き出したファイルを読み込みます。ボタン、画像、テンプレートが移り、VTSの接続許可は新しいPCで取り直します。</p>
+        </details>
+        <details>
+          <summary>解決しない場合、どこに問い合わせればいいですか？</summary>
+          <p>パレットについてのご質問は、<a class="contact-link" href="https://x.com/Coro_Channel_" target="_blank" rel="noopener noreferrer" aria-label="X（@Coro_Channel_）を新しいタブで開く">X（@Coro_Channel_）<svg aria-hidden="true"><use href="#external"/></svg></a>へどうぞ。<br>購入後の不具合は、BOOTHの注文詳細から「ショップにメッセージを送る」を選び、バージョンと発生時の操作をお知らせください。上部の「エラーログ」から「更新」→「.txt で保存」で記録を残せます。ログは公開せず、必要な部分だけを抜粋し、認証情報や設定ファイルは送らないでください。</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <a class="brand" href="#top"><img src="assets/palette.svg" width="34" height="34" alt="">パレット</a>
+        <p>制作者　ころちゃんねる。</p>
+        <p>お問い合わせ　<a class="contact-link" href="https://x.com/Coro_Channel_" target="_blank" rel="noopener noreferrer" aria-label="X（@Coro_Channel_）を新しいタブで開く">X（@Coro_Channel_）<svg aria-hidden="true"><use href="#external"/></svg></a></p>
+        <a class="back-top" href="#top" aria-label="ページの先頭へ"><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <p class="disclaimer">パレットは第三者が制作した非公式ツールです。VTube Studio の開発元である DenchiSoft や、OBS Studio の開発元による提供・公認はありません。<br>画面は使用イメージです。モデルや配信素材は付属しません。モデルの設定や利用環境によって動作は異なります。すべての環境での動作を保証するものではありません。</p>
+      <div class="trademarks">
+        <p>QRコードは株式会社デンソーウェーブの登録商標です。</p>
+        <p>Windows は Microsoft グループの企業の商標です。iPhone、iTunes は Apple Inc. の商標です。Android は Google LLC の商標です。その他の商標は各権利者に帰属します。</p>
+      </div>
+    </div>
+  </footer>
+  <dialog id="preview" aria-label="パレットの画面例">
+    <form method="dialog">
+      <button id="zoom" type="button">原寸で見る</button>
+      <button aria-label="拡大表示を閉じる" autofocus><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+    </form>
+    <div class="image-viewport"><img src="assets/screenshot.png" alt="パレットの画面例。表情やポーズを登録した10個のボタンが並んでいます。"></div>
+  </dialog>
+</body>
+</html>
