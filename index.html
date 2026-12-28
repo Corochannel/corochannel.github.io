@@ -3321,8 +3321,10 @@
                    http(s) から始まるURLは別タブで開きます
            newTab: サイト内のリンクも別タブで開く場合は true
          ====================================================================== */
+      // PC上で直接開くとフォルダー一覧が表示されるため、ローカルではファイル名まで指定する。
+      const palettePage = location.protocol === 'file:' ? 'palette/index.html' : 'palette/';
       const SLIDES_DATA = [
-        { image: 'images/slides/slide-palette.webp', alt: 'パレットの紹介ページへ（別タブで開きます）。表情も着替えも指先ひとつで。VTube Studio用の非公式操作パネル', link: 'palette/', newTab: true },
+        { image: 'images/slides/slide-palette.webp', alt: 'パレットの紹介ページへ（別タブで開きます）。表情も着替えも指先ひとつで。VTube Studio用の非公式操作パネル', link: palettePage, newTab: true },
         { image: 'images/slides/slide1.jpg', alt: '公式X：お問い合わせはDMまで', link: 'https://x.com/Coro_Channel_' },
         { image: 'images/slides/slide2.jpg', alt: 'BOOTHで絶賛販売中', link: 'https://coro-tools.booth.pm/' },
         { image: 'images/slides/slide3.jpg', alt: '過去作品はYouTubeで', link: 'https://www.youtube.com/channel/UCOyLXoBKHDk5lOmKMDSL0IA' },
