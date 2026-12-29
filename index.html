@@ -2053,13 +2053,6 @@
       width: 100%;
       height: 360px;            /* JS が実際の大きさに合わせて上書きする */
       overflow: hidden;
-      border-radius: 20px;
-      border: 1px solid rgba(0, 243, 255, 0.25);
-      background:
-        radial-gradient(70% 45% at 50% 0%, rgba(0, 243, 255, 0.14), transparent 70%),
-        radial-gradient(60% 40% at 50% 100%, rgba(157, 78, 221, 0.2), transparent 70%),
-        linear-gradient(180deg, #0b1030 0%, #050712 100%);
-      box-shadow: 0 0 40px rgba(0, 243, 255, 0.1), inset 0 0 40px rgba(157, 78, 221, 0.1);
       cursor: grab;
       touch-action: pan-y;
       user-select: none;
@@ -2080,19 +2073,6 @@
       background: radial-gradient(ellipse at center, rgba(0, 243, 255, 0.18) 0%, rgba(157, 78, 221, 0.1) 55%, transparent 72%);
       box-shadow: 0 0 24px rgba(0, 243, 255, 0.3), inset 0 0 18px rgba(0, 243, 255, 0.2);
       pointer-events: none;
-    }
-
-    .tt-tick {
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 4px;
-      height: 4px;
-      border-radius: 50%;
-      background: var(--pink);
-      pointer-events: none;
-      z-index: 50;
-      will-change: transform, opacity;
     }
 
     .tt-item {
@@ -3998,7 +3978,6 @@
       var WANT_VISIBLE = 5;      // 同時に見せたい最大の体数（少ないと大きく、多いと小さく表示）
       var TILT = 0.2;            // 円盤の奥行き（傾き）
       var PERIOD_S = 40;         // 自動回転で 1 周にかかる秒数
-      var TICKS = 36;            // 円盤のふちの目盛り数
       var PAD = 24;              // 余白（基準px）
       var MAX_SCALE = 1.2;       // 拡大の上限
 
@@ -4024,13 +4003,6 @@
       var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
       // DOM を組み立てる
-      var ticks = [];
-      for (var k = 0; k < TICKS; k++) {
-        var tick = document.createElement('span');
-        tick.className = 'tt-tick';
-        stage.appendChild(tick);
-        ticks.push(tick);
-      }
       var items = data.map(function (d) {
         var el = document.createElement('div');
         el.className = 'tt-item';
@@ -4143,16 +4115,6 @@
           it.el.style.visibility = v > 0 ? 'visible' : 'hidden';
           it.el.style.zIndex = String(100 + Math.round(100 * c));
           if (Math.abs(th) < frontAbs) { frontAbs = Math.abs(th); front = i; }
-        }
-
-        for (var t = 0; t < TICKS; t++) {
-          var psi = phi + t * (2 * Math.PI / TICKS);
-          var c2 = Math.cos(psi);
-          var x2 = R * Math.sin(psi);
-          var y2 = y0 - TILT * R * (1 - c2);
-          ticks[t].style.transform = 'translate3d(' + (W / 2 + f * x2 - 2).toFixed(1) + 'px,' +
-            (f * y2 - 2).toFixed(1) + 'px,0)';
-          ticks[t].style.opacity = (0.2 + 0.6 * (c2 + 1) / 2).toFixed(3);
         }
 
         if (front !== lastFront && front >= 0) {
