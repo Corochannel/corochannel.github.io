@@ -1334,11 +1334,18 @@
     }
 
     .banner-catch {
-      font-size: clamp(1.3rem, 3.2vw, 2.05rem);
+      /* 1 行ずつ収める。狭い画面では文字を縮めて、2 行に割れないようにする（20 文字ぶんの幅に合わせる） */
+      white-space: nowrap;
+      font-size: min(clamp(1.3rem, 3.2vw, 2.05rem), calc((100vw - 40px) / 20.4));
       font-weight: 900;
       line-height: 1.45;
       margin-bottom: 16px;
       color: #ffffff;
+    }
+
+    /* 導入バナーは中の余白が広いので、その分だけ小さくする */
+    .commission-banner .banner-catch {
+      font-size: min(clamp(1.3rem, 3.2vw, 2.05rem), calc((100vw - 93px) / 20.4));
     }
 
     .banner-subcatch {
