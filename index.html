@@ -2081,7 +2081,6 @@
       top: 0;
       transform-origin: 50% 100%;
       pointer-events: none;
-      will-change: transform, opacity;
     }
 
     .tt-item img {
@@ -3914,18 +3913,32 @@
   <script>
     /* ターンテーブル・ショーケース
        ・SHOWCASE_DATA の順に最大 MAX_ITEMS 体まで、円盤の上に等間隔で並べる。
-       ・height（身長・cm）に比例して大きさが決まる。画像は 9:16 の透過PNG を想定。
+       ・height（身長・cm）に比例して大きさが決まる。画像は透過PNG。縦横比はそのまま使う（9:16 でなくてもよい）。
        ・正面付近の一定の角度（VIS）の範囲だけ表示し、奥側は隠す。
          隣り合うキャラクターは中心角が等間隔なので、半径 R を「枠の幅＋すき間」で決めておけば、
          表示範囲内では必ず枠が離れる。回転中もこの関係は変わらないので重ならない。 */
     (function () {
       var SHOWCASE_DATA = [
-        { image: 'images/showcase/figure-01.png', name: '作例 01', height: 152 },
-        { image: 'images/showcase/figure-02.png', name: '作例 02', height: 158 },
-        { image: 'images/showcase/figure-03.png', name: '作例 03', height: 165 },
-        { image: 'images/showcase/figure-04.png', name: '作例 04', height: 170 },
-        { image: 'images/showcase/figure-05.png', name: '作例 05', height: 176 },
-        { image: 'images/showcase/figure-06.png', name: '作例 06', height: 182 }
+        { image: 'images/showcase/figure-01.png', height: 190 },
+        { image: 'images/showcase/figure-02.png', height: 175 },
+        { image: 'images/showcase/figure-03.png', height: 182 },
+        { image: 'images/showcase/figure-04.png', height: 160 },
+        { image: 'images/showcase/figure-05.png', height: 155 },
+        { image: 'images/showcase/figure-06.png', height: 175 },
+        { image: 'images/showcase/figure-07.png', height: 178 },
+        { image: 'images/showcase/figure-08.png', height: 135 },
+        { image: 'images/showcase/figure-09.png', height: 138 },
+        { image: 'images/showcase/figure-10.png', height: 150 },
+        { image: 'images/showcase/figure-11.png', height: 135 },
+        { image: 'images/showcase/figure-12.png', height: 158 },
+        { image: 'images/showcase/figure-13.png', height: 157 },
+        { image: 'images/showcase/figure-14.png', height: 132 },
+        { image: 'images/showcase/figure-15.png', height: 135 },
+        { image: 'images/showcase/figure-16.png', height: 160 },
+        { image: 'images/showcase/figure-17.png', height: 165 },
+        { image: 'images/showcase/figure-18.png', height: 150 },
+        { image: 'images/showcase/figure-19.png', height: 172 },
+        { image: 'images/showcase/figure-20.png', height: 162 }
       ];
 
       var MAX_ITEMS = 20;        // 表示する最大数
@@ -3967,19 +3980,31 @@
         el.appendChild(img);
         stage.appendChild(el);
         var h = d.height * PX_PER_CM;            // 基準の高さ（身長に比例）
-        return { el: el, h: h, w: h * 9 / 16, name: d.name || '', height: d.height };
+        var it = { el: el, h: h, w: h * 9 / 16, height: d.height };   // 幅は画像の縦横比で決まる（読み込み後に直す）
+        img.addEventListener('load', function () {
+          if (img.naturalWidth > 0 && img.naturalHeight > 0) {
+            it.w = it.h * img.naturalWidth / img.naturalHeight;
+            measure();
+            layout();
+            render();
+          }
+        });
+        return it;
       });
 
-      // 寸法（基準px）
-      var wmax = 0, hmax = 0;
-      items.forEach(function (it) { wmax = Math.max(wmax, it.w); hmax = Math.max(hmax, it.h); });
-      var gap = 0.15 * wmax;
-
-      // 表示範囲 VIS（正面からの角度）と半径 R を決める。
-      // 範囲内の隣接2体の間隔 g = sin(VIS) - sin(VIS - DA) が「枠の幅＋すき間」以上になるよう R を選ぶ。
-      // 同時に見える体数が WANT_VISIBLE を満たす中で、一番大きく表示できる角度を選ぶ。
+      // 寸法（基準px）と表示範囲・半径。画像が読み込めるたびにやり直す（幅は画像の縦横比で決まる）。
+      var wmax = 0, hmax = 0, gap = 0;
       var VIS = 0.7, R = 0, Xvis = 0;
-      (function chooseLayout() {
+      var unitsH = 0, y0 = 0;   // ステージの高さ・手前の足元の高さ（基準px）
+
+      function measure() {
+        wmax = 0; hmax = 0;
+        items.forEach(function (it) { wmax = Math.max(wmax, it.w); hmax = Math.max(hmax, it.h); });
+        gap = 0.15 * wmax;
+
+        // 表示範囲 VIS（正面からの角度）と半径 R を決める。
+        // 範囲内の隣接2体の間隔 g = sin(VIS) - sin(VIS - DA) が「枠の幅＋すき間」以上になるよう R を選ぶ。
+        // 同時に見える体数が WANT_VISIBLE を満たす中で、一番大きく表示できる角度を選ぶ。
         var need = Math.min(N, WANT_VISIBLE);
         var best = null;
         for (var deg = 40; deg <= 85; deg++) {
@@ -4002,10 +4027,12 @@
         VIS = best.v;
         R = best.r;
         Xvis = best.xv;
-      })();
 
-      var unitsH = hmax + TILT * R * (1 - Math.cos(VIS)) + 2 * PAD;   // ステージの高さ（基準px）
-      var y0 = unitsH - PAD;                                          // 手前の足元の高さ（基準px）
+        unitsH = hmax + TILT * R * (1 - Math.cos(VIS)) + 2 * PAD;   // ステージの高さ（基準px）
+        y0 = unitsH - PAD;                                          // 手前の足元の高さ（基準px）
+      }
+
+      measure();
 
       var f = 1;   // 基準px → 実寸 px の倍率（ステージ幅に合わせて決まる）
       var W = 0;   // ステージの幅（px）
@@ -4058,8 +4085,8 @@
           var feet = y0 - TILT * R * (1 - c);    // 手前ほど下に見える
           var cx = W / 2 + f * x;
           var fy = f * feet;
-          it.el.style.transform = 'translate3d(' + (cx - f * it.w / 2).toFixed(1) + 'px,' +
-            (fy - f * it.h).toFixed(1) + 'px,0) scale(' + s.toFixed(3) + ')';
+          it.el.style.transform = 'translate(' + (cx - f * it.w / 2).toFixed(1) + 'px,' +
+            (fy - f * it.h).toFixed(1) + 'px) scale(' + s.toFixed(3) + ')';
           it.el.style.opacity = v.toFixed(3);
           it.el.style.visibility = v > 0 ? 'visible' : 'hidden';
           it.el.style.zIndex = String(100 + Math.round(100 * c));
