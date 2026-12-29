@@ -2094,42 +2094,6 @@
       -webkit-user-drag: none;
     }
 
-    .tt-caption {
-      margin: 16px 0 0;
-      text-align: center;
-      font-family: 'Orbitron', sans-serif;
-      font-size: 0.8rem;
-      letter-spacing: 0.12em;
-      color: var(--cyan);
-      min-height: 1.4em;
-    }
-
-    .tt-controls {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 12px;
-    }
-
-    .tt-btn {
-      padding: 8px 18px;
-      border-radius: 999px;
-      border: 1px solid rgba(0, 243, 255, 0.45);
-      background: rgba(0, 243, 255, 0.08);
-      color: var(--cyan);
-      font-family: 'Orbitron', sans-serif;
-      font-size: 0.78rem;
-      letter-spacing: 0.1em;
-      cursor: pointer;
-      transition: background 0.2s ease, border-color 0.2s ease;
-    }
-
-    .tt-btn:hover,
-    .tt-btn:focus-visible {
-      background: rgba(0, 243, 255, 0.2);
-      border-color: var(--cyan);
-      outline: none;
-    }
   </style>
     <!-- Google Analytics (GA4) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZE5KGP2C8C"></script>
@@ -2254,12 +2218,6 @@
         <div id="tt-showcase" class="tt-showcase" hidden>
           <div id="tt-stage" class="tt-stage" role="region" tabindex="0" aria-roledescription="carousel" aria-label="作例のキャラクターがターンテーブルの上で回るショーケース">
             <div id="tt-disc" class="tt-disc" aria-hidden="true"></div>
-          </div>
-          <p id="tt-caption" class="tt-caption" aria-live="polite"></p>
-          <div class="tt-controls">
-            <button type="button" id="tt-prev" class="tt-btn" aria-label="前のキャラクターへ">◀ PREV</button>
-            <button type="button" id="tt-pause" class="tt-btn" aria-pressed="false">一時停止</button>
-            <button type="button" id="tt-next" class="tt-btn" aria-label="次のキャラクターへ">NEXT ▶</button>
           </div>
         </div>
       </div>
@@ -3982,11 +3940,7 @@
       var root = document.getElementById('tt-showcase');
       var stage = document.getElementById('tt-stage');
       var disc = document.getElementById('tt-disc');
-      var caption = document.getElementById('tt-caption');
-      var btnPrev = document.getElementById('tt-prev');
-      var btnNext = document.getElementById('tt-next');
-      var btnPause = document.getElementById('tt-pause');
-      if (!root || !stage || !disc || !caption || !btnPrev || !btnNext || !btnPause) return;
+      if (!root || !stage || !disc) return;
 
       var data = SHOWCASE_DATA.filter(function (d) { return d && d.image && d.height > 0; });
       if (data.length > MAX_ITEMS) {
@@ -4075,16 +4029,14 @@
 
       // 回転の状態
       var phi = 0;              // 回転角（ラジアン）
-      var target = null;        // ボタンで次の位置へ滑らかに動かすときの目標角
+      var target = null;        // 矢印キーなどで次の位置へ滑らかに動かすときの目標角
       var last = 0;
       var loopOn = false;
       var inView = true;
-      var userPaused = false;   // 一時停止ボタン
       var hoverPaused = false;  // マウスを載せている間
       var dragging = false;
       var dragX = 0, dragPhi = 0;
       var resumeAt = 0;
-      var lastFront = -1;
       var auto = N > 1 && !reduceMotion.matches;
 
       function wrap(a) {
@@ -4096,7 +4048,6 @@
       function clamp01(x) { return x < 0 ? 0 : (x > 1 ? 1 : x); }
 
       function render() {
-        var front = -1, frontAbs = 99;
         for (var i = 0; i < N; i++) {
           var it = items[i];
           var th = wrap(phi + i * DA);
@@ -4112,13 +4063,6 @@
           it.el.style.opacity = v.toFixed(3);
           it.el.style.visibility = v > 0 ? 'visible' : 'hidden';
           it.el.style.zIndex = String(100 + Math.round(100 * c));
-          if (Math.abs(th) < frontAbs) { frontAbs = Math.abs(th); front = i; }
-        }
-
-        if (front !== lastFront && front >= 0) {
-          lastFront = front;
-          var label = items[front].name;
-          caption.textContent = (label ? label + '　' : '') + '身長 ' + items[front].height + 'cm';
         }
       }
 
@@ -4135,7 +4079,7 @@
               phi += (target - phi) * (1 - Math.exp(-dt * 7));
               if (Math.abs(target - phi) < 0.0005) { phi = target; target = null; }
             }
-          } else if (auto && !userPaused && !hoverPaused && now >= resumeAt) {
+          } else if (auto && !hoverPaused && now >= resumeAt) {
             phi -= (2 * Math.PI / PERIOD_S) * dt;
           }
         }
@@ -4158,13 +4102,6 @@
         ensureLoop();
       }
 
-      btnPrev.addEventListener('click', function () { step(-1); });
-      btnNext.addEventListener('click', function () { step(1); });
-      btnPause.addEventListener('click', function () {
-        userPaused = !userPaused;
-        btnPause.textContent = userPaused ? '再生' : '一時停止';
-        btnPause.setAttribute('aria-pressed', String(userPaused));
-      });
       stage.addEventListener('keydown', function (e) {
         if (e.key === 'ArrowLeft') { step(-1); e.preventDefault(); }
         if (e.key === 'ArrowRight') { step(1); e.preventDefault(); }
