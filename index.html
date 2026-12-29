@@ -2064,6 +2064,7 @@
       outline-offset: 3px;
     }
 
+    .tt-stage.is-over-item { cursor: zoom-in; }
     .tt-stage.is-dragging { cursor: grabbing; }
 
     .tt-disc {
@@ -2089,6 +2090,74 @@
       filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.55));
       user-select: none;
       -webkit-user-drag: none;
+    }
+
+    /* 拡大表示（タップしたキャラクターを大きく見せる） */
+    .tt-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(4, 8, 18, 0.84);
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.22s ease, visibility 0.22s ease;
+      cursor: zoom-out;
+      overscroll-behavior: contain;
+    }
+
+    .tt-lightbox.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .tt-lightbox img {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: 92vw;
+      max-height: 86vh;
+      object-fit: contain;
+      filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.6));
+      cursor: default;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .tt-lightbox-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      border-radius: 50%;
+      background: rgba(5, 7, 18, 0.85);
+      border: 1px solid rgba(0, 243, 255, 0.6);
+      color: var(--cyan);
+      font-size: 24px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tt-lightbox-close:hover {
+      background: var(--pink);
+      border-color: var(--pink);
+      color: #ffffff;
+    }
+
+    .tt-lightbox-close:focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 3px;
     }
 
   </style>
@@ -4062,6 +4131,9 @@
       var loopOn = false;
       var inView = true;
       var hoverPaused = false;  // マウスを載せている間
+      var lightboxOpen = false; // 拡大表示中（回転と矢印キーを止める）
+      var openedAt = 0;         // 拡大表示を開いた時刻（開いた直後の click で閉じないため）
+      var tap = null;           // タップ候補（動かさずに離したら拡大する）
       var dragging = false;
       var dragX = 0, dragPhi = 0;
       var resumeAt = 0;
@@ -4091,6 +4163,8 @@
           it.el.style.opacity = v.toFixed(3);
           it.el.style.visibility = v > 0 ? 'visible' : 'hidden';
           it.el.style.zIndex = String(100 + Math.round(100 * c));
+          it.v = v;
+          it.c = c;
         }
       }
 
@@ -4107,7 +4181,7 @@
               phi += (target - phi) * (1 - Math.exp(-dt * 7));
               if (Math.abs(target - phi) < 0.0005) { phi = target; target = null; }
             }
-          } else if (auto && !hoverPaused && now >= resumeAt) {
+          } else if (auto && !hoverPaused && !lightboxOpen && now >= resumeAt) {
             phi -= (2 * Math.PI / PERIOD_S) * dt;
           }
         }
@@ -4131,8 +4205,18 @@
       }
 
       stage.addEventListener('keydown', function (e) {
+        if (lightboxOpen) return;
         if (e.key === 'ArrowLeft') { step(-1); e.preventDefault(); }
         if (e.key === 'ArrowRight') { step(1); e.preventDefault(); }
+        if (e.key === 'Enter' || e.key === ' ') {
+          var fi = frontItem();
+          if (fi) { openItem(fi, true); e.preventDefault(); }
+        }
+      });
+
+      // タップ（動かさずに離す）でそのキャラを拡大表示する。ドラッグで回すのとは区別する
+      stage.addEventListener('pointerdown', function (e) {
+        tap = e.button === 0 ? { id: e.pointerId, x: e.clientX, y: e.clientY, it: hitItem(e.clientX, e.clientY) } : null;
       });
 
       // ドラッグで回す（左右にはじく）。離すと一番近い位置にそろう
@@ -4154,13 +4238,114 @@
         if (!dragging) return;
         dragging = false;
         stage.classList.remove('is-dragging');
-        target = Math.round(phi / DA) * DA;
+        if (phi !== dragPhi) target = Math.round(phi / DA) * DA;   // 動かさずに離したとき（タップ）は回転位置をそのままにする
         resumeAt = performance.now() + 1500;
       }
       stage.addEventListener('pointerup', endDrag);
       stage.addEventListener('pointercancel', endDrag);
       stage.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hoverPaused = true; });
       stage.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') hoverPaused = false; });
+      stage.addEventListener('pointerleave', function () { stage.classList.remove('is-over-item'); });
+
+      stage.addEventListener('pointermove', function (e) {
+        if (tap && (Math.abs(e.clientX - tap.x) > 8 || Math.abs(e.clientY - tap.y) > 8)) tap = null;
+        if (e.pointerType === 'mouse' && !dragging) stage.classList.toggle('is-over-item', !!hitItem(e.clientX, e.clientY));
+      });
+      stage.addEventListener('pointerup', function (e) {
+        if (tap && tap.id === e.pointerId && tap.it) openItem(tap.it, false);
+        tap = null;
+      });
+      stage.addEventListener('pointercancel', function () { tap = null; });
+
+      // 指す位置にあるキャラ（半分以上見えている中で一番手前）
+      function hitItem(x, y) {
+        var best = null;
+        for (var i = 0; i < N; i++) {
+          var it = items[i];
+          if (!(it.v > 0.5)) continue;
+          var r = it.el.getBoundingClientRect();
+          if (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom && (!best || it.c > best.c)) best = it;
+        }
+        return best;
+      }
+
+      function frontItem() {
+        var best = null;
+        for (var i = 0; i < N; i++) {
+          var it = items[i];
+          if (it.v > 0.5 && (!best || it.c > best.c)) best = it;
+        }
+        return best;
+      }
+
+      // 拡大表示のオーバーレイ（body 直下に置いて、ページの重なりの影響を受けないようにする）
+      var lb = document.createElement('div');
+      lb.className = 'tt-lightbox';
+      lb.setAttribute('role', 'dialog');
+      lb.setAttribute('aria-modal', 'true');
+      lb.setAttribute('aria-label', '作例の拡大表示');
+      lb.setAttribute('aria-hidden', 'true');
+      var lbImg = document.createElement('img');
+      lbImg.draggable = false;
+      lbImg.alt = '';
+      var lbClose = document.createElement('button');
+      lbClose.type = 'button';
+      lbClose.className = 'tt-lightbox-close';
+      lbClose.setAttribute('aria-label', '閉じる');
+      lbClose.textContent = '×';
+      lb.appendChild(lbImg);
+      lb.appendChild(lbClose);
+      document.body.appendChild(lb);
+
+      var lbOpenedByKey = false;
+      function openItem(it, byKey) {
+        if (lightboxOpen || !it) return;
+        var from = it.el.getBoundingClientRect();
+        lbImg.src = it.el.querySelector('img').src;
+        lbImg.alt = '作例 ' + (items.indexOf(it) + 1);
+        lightboxOpen = true;
+        lbOpenedByKey = !!byKey;
+        openedAt = performance.now();
+        target = null;
+        lb.classList.add('is-open');
+        lb.setAttribute('aria-hidden', 'false');
+        if (byKey) lbClose.focus({ preventScroll: true });
+        // 盤面の位置から、画面の中央へ大きくなりながら移動して見せる
+        if (!reduceMotion.matches && from.width > 0 && lbImg.animate) {
+          var grow = function () {
+            var to = lbImg.getBoundingClientRect();
+            if (!lightboxOpen || !(to.width > 0)) return;
+            var s = from.width / to.width;
+            var dx = (from.left + from.width / 2) - (to.left + to.width / 2);
+            var dy = (from.top + from.height / 2) - (to.top + to.height / 2);
+            lbImg.animate([
+              { transform: 'translate(' + dx.toFixed(1) + 'px, ' + dy.toFixed(1) + 'px) scale(' + s.toFixed(3) + ')', opacity: 0.5 },
+              { transform: 'none', opacity: 1 }
+            ], { duration: 380, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' });
+          };
+          if (lbImg.complete && lbImg.naturalWidth > 0) grow();
+          else if (lbImg.decode) lbImg.decode().then(grow, function () {});
+        }
+      }
+
+      function closeLightbox() {
+        if (!lightboxOpen) return;
+        lightboxOpen = false;
+        lb.classList.remove('is-open');
+        lb.setAttribute('aria-hidden', 'true');
+        resumeAt = performance.now() + 800;
+        if (lbOpenedByKey) stage.focus({ preventScroll: true });
+      }
+
+      lb.addEventListener('click', function (e) {
+        if (performance.now() - openedAt < 400) return;   // 開いたタップの click で閉じないように
+        if (e.target !== lbImg) closeLightbox();
+      });
+      lb.addEventListener('wheel', function (e) { e.preventDefault(); }, { passive: false });
+      lb.addEventListener('touchmove', function (e) { e.preventDefault(); }, { passive: false });
+      window.addEventListener('keydown', function (e) {
+        if (lightboxOpen && e.key === 'Escape') closeLightbox();
+      });
 
       // 画面外では止める
       if ('IntersectionObserver' in window) {
