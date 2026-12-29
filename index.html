@@ -2069,9 +2069,7 @@
     .tt-disc {
       position: absolute;
       border-radius: 50%;
-      border: 1px solid rgba(0, 243, 255, 0.45);
       background: radial-gradient(closest-side ellipse at center, rgba(0, 243, 255, 0.18) 0%, rgba(157, 78, 221, 0.08) 25%, transparent 50%);
-      box-shadow: 0 0 24px rgba(0, 243, 255, 0.3), inset 0 0 18px rgba(0, 243, 255, 0.2);
       pointer-events: none;
     }
 
@@ -3944,7 +3942,7 @@
       var MAX_ITEMS = 20;        // 表示する最大数
       var PX_PER_CM = 1.9;       // 身長 1cm あたりの基準px（横幅に合わせて全体が縮む場合あり）
       var FADE_DEG = 8;          // 表示範囲の端でフェードする角度
-      var WANT_VISIBLE = 5;      // 同時に見せたい最大の体数（少ないと大きく、多いと小さく表示）
+      var WANT_VISIBLE = 3;      // 同時に見せたい体数（少ないほど一体が大きく見える）
       var TILT = 0.2;            // 円盤の奥行き（傾き）
       var PERIOD_S = 40;         // 自動回転で 1 周にかかる秒数
       var PAD = 24;              // 余白（基準px）
@@ -4007,7 +4005,7 @@
         // 同時に見える体数が WANT_VISIBLE を満たす中で、一番大きく表示できる角度を選ぶ。
         var need = Math.min(N, WANT_VISIBLE);
         var best = null;
-        for (var deg = 40; deg <= 85; deg++) {
+        for (var deg = 20; deg <= 85; deg++) {
           var v = deg * Math.PI / 180;
           var r = (N > 1 && 2 * v >= DA)
             ? (wmax + gap) / (2 * Math.cos(v - DA / 2) * Math.sin(DA / 2))
