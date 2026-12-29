@@ -446,6 +446,7 @@ h3 { font-size: clamp(18px,1.55vw,21px); letter-spacing: -.015em; }
 [data-look="sparkle"] .effects span::after { content: "✦"; color: #ffe261; }
 .demo-device {
   position: relative;
+  z-index: 3;
   width: 83%;
   background: #f3f4fb;
   border: clamp(5px,1.35cqi,9px) solid var(--ink);
