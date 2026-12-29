@@ -418,8 +418,6 @@ h3 { font-size: clamp(18px,1.55vw,21px); letter-spacing: -.015em; }
   background: #2c294f;
 }
 .broadcast img { position: absolute; inset: 0; width: 100%; }
-.broadcast .wink,.broadcast .blush { visibility: hidden; }
-[data-look="wink"] .wink,[data-look="blush"] .blush,[data-look="heart"] .blush { visibility: visible; }
 .effects { position: absolute; inset: 0; pointer-events: none; }
 .effects span {
   position: absolute;

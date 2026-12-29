@@ -57,7 +57,7 @@ const feedback = demo.querySelector("output");
 demo.querySelector(".demo-bar span").textContent = "操作デモ";
 demo.querySelector(".demo-hint").hidden = false;
 keys.forEach((key) => {
-  key.disabled = false;
+  key.disabled = key.dataset.look !== "heart"; // ハートだけ押せる（初期状態で点灯）
   key.addEventListener("click", () => {
     demo.dataset.look = key.dataset.look;
     keys.forEach((item) => item.setAttribute("aria-pressed", String(item === key)));

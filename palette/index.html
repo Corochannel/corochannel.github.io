@@ -100,23 +100,21 @@
       <h2 id="mobile-heading" class="decorated"><span>スマホが<wbr><em>手元の操作パネル</em>に</span></h2>
       <p class="lead">ゲームを開いたまま、手元で「ウィンク」をタップ。<br>マウスをパレットまで動かさずに、コメントに表情で応えられます。</p>
       <div class="mobile-grid" id="demo">
-        <div class="demo" data-look="smile">
+        <div class="demo" data-look="heart">
           <div class="broadcast" aria-hidden="true">
-            <img class="smile" src="assets/smile.webp" alt="" width="1440" height="810">
-            <img class="wink" src="assets/wink.webp" alt="" width="1440" height="810">
-            <img class="blush" src="assets/blush.webp" alt="" width="1440" height="810">
+            <img src="assets/heart-broadcast.webp" alt="" width="1440" height="810">
             <div class="effects"><span></span><span></span><span></span><span></span></div>
           </div>
           <div class="demo-device" role="group" aria-label="スマホの操作デモ。ボタンを押すと上の配信イメージが変わります">
             <div class="demo-bar"><img src="assets/palette.svg" alt="" width="20" height="20">パレット<span>表示例</span></div>
             <div class="demo-keys">
-              <button type="button" data-look="smile" aria-pressed="true" disabled><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="var(--stroke)" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"><circle cx="32" cy="32" r="26" fill="var(--lemon)"></circle><path d="M15 37h5m24 0h5" stroke="var(--cheek)" stroke-width="5"></path><path d="M17 31q5-9 10 0m10 0q5-9 10 0"></path><path d="M24 37h16c-1 12-15 12-16 0Z" fill="var(--paper)"></path></g></svg>笑顔</button>
+              <button type="button" data-look="smile" aria-pressed="false" disabled><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="var(--stroke)" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"><circle cx="32" cy="32" r="26" fill="var(--lemon)"></circle><path d="M15 37h5m24 0h5" stroke="var(--cheek)" stroke-width="5"></path><path d="M17 31q5-9 10 0m10 0q5-9 10 0"></path><path d="M24 37h16c-1 12-15 12-16 0Z" fill="var(--paper)"></path></g></svg>笑顔</button>
               <button type="button" data-look="wink" aria-pressed="false" disabled><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="var(--stroke)" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"><circle cx="32" cy="32" r="26" fill="var(--mint)"></circle><path d="M15 37h5m24 0h5" stroke="var(--cheek)" stroke-width="5"></path><path d="m18 26 8 4-8 3m23-5v4" stroke-width="3.7"></path><path d="M26 37q6 7 12 0"></path></g></svg>ウィンク</button>
-              <button type="button" data-look="heart" aria-pressed="false" disabled><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="var(--stroke)" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"><circle cx="32" cy="32" r="26" fill="var(--rose)"></circle><g fill="var(--stroke)"><g transform="translate(21 28)"><path d="M0 8C-16-2-6-10 0-4 6-10 16-2 0 8Z"></path></g><g transform="translate(43 28)"><path d="M0 8C-16-2-6-10 0-4 6-10 16-2 0 8Z"></path></g></g><path d="M26 37q6 7 12 0"></path></g></svg>ハート</button>
+              <button type="button" data-look="heart" aria-pressed="true"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="var(--stroke)" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"><circle cx="32" cy="32" r="26" fill="var(--rose)"></circle><g fill="var(--stroke)"><g transform="translate(21 28)"><path d="M0 8C-16-2-6-10 0-4 6-10 16-2 0 8Z"></path></g><g transform="translate(43 28)"><path d="M0 8C-16-2-6-10 0-4 6-10 16-2 0 8Z"></path></g></g><path d="M26 37q6 7 12 0"></path></g></svg>ハート</button>
               <button type="button" data-look="blush" aria-pressed="false" disabled><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="var(--stroke)" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"><circle cx="32" cy="32" r="26" fill="var(--peach)"></circle><path d="M17 28q5 5 10 0m10 0q5 5 10 0M29 39q3 3 6 0"></path><path d="m14 38 3-4m2 4 3-4m20 4 3-4m2 4 3-4" stroke="var(--red)" stroke-width="2"></path></g></svg>照れ</button>
               <button type="button" data-look="sparkle" aria-pressed="false" disabled><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="var(--stroke)" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"><circle cx="32" cy="32" r="26" fill="var(--butter)"></circle><g stroke-width="2" fill="var(--stroke)"><g transform="translate(21 28)"><path d="m0-8 2 5 6 1-4.5 4 1.5 6-5-3-5 3 1.5-6L-8-2l6-1Z"></path></g><g transform="translate(43 28)"><path d="m0-8 2 5 6 1-4.5 4 1.5 6-5-3-5 3 1.5-6L-8-2l6-1Z"></path></g></g><path d="M24 37h16c-1 12-15 12-16 0Z" fill="var(--paper)"></path></g></svg>キラキラ</button>
             </div>
-            <output aria-live="polite">「笑顔」を表示中</output>
+            <output aria-live="polite">「ハート」を表示中</output>
           </div>
           <p class="demo-hint" hidden>ボタンを押して、表情の変化を試してみよう</p>
           <p class="demo-note">配信と操作のイメージです。実際の動きはモデルの設定によって変わります。</p>
