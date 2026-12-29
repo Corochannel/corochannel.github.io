@@ -516,6 +516,8 @@ h3 { font-size: clamp(18px,1.55vw,21px); letter-spacing: -.015em; }
 .scenes h3 { margin: 24px 0 10px; font-size: clamp(19px,1.72vw,23px); }
 .capture-note { margin-top: 25px; color: var(--secondary); font-size: 14px; padding: 14px 20px; background: var(--canvas); border-radius: 12px; }
 .feature-title { margin: 54px 0 25px; font-size: clamp(19px,2.05vw,26px); text-align: center; }
+.update-note { max-width: 680px; margin: 0 auto 30px; padding: 14px 22px; color: var(--secondary); font-size: 15px; line-height: 1.8; background: var(--canvas); border-radius: 16px; }
+.update-note b { display: inline-block; padding: 2px 11px; margin-right: 9px; color: #4549ad; background: #e4e6ff; border-radius: 8px; font-size: 13px; }
 .steps a { color: #4047c6; text-decoration: underline; text-underline-offset: .2em; }
 .feature-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 22px; }
 .feature-grid li { padding: 26px 23px 28px; border-radius: 22px; background: #f2f2ff; }
@@ -756,6 +758,7 @@ dialog img { max-width: inherit; max-height: inherit; }
   .scenes h3 { margin: 17px 0 7px; }
   .capture-note { font-size: 13px; padding: 14px 16px; }
   .feature-title { margin: 40px 0 20px; }
+  .update-note { font-size: 14px; padding: 12px 16px; }
   .feature-grid { gap: 12px; }
   .feature-grid li { padding: 18px 15px 21px; border-radius: var(--radius); }
   .feature-grid img { width: 100px; margin-bottom: 12px; }
