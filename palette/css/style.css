@@ -308,8 +308,8 @@ h1 em::after,.mobile h2 em::after {
   box-shadow: 0 0 0 6px white, 0 6px 0 6px #d7d9fb, 0 24px 32px -6px #35377e51;
   transition: transform .25s;
 }
-/* 657×1016 のPC画面から点灯中のボタンを見せ、拡大時は元の画面全体を表示。 */
-.screen img { position: absolute; max-width: none; width: 224.23%; left: -9.22%; top: -120.59%; }
+/* 471×728 のPC画面から点灯中のボタン（右上の「ハート」）を見せ、拡大時は元の画面全体を表示。 */
+.screen img { position: absolute; max-width: none; width: 224.23%; left: -114.7%; top: -120.59%; }
 .handset {
   position: absolute;
   left: -2%;
