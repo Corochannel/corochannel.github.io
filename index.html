@@ -551,13 +551,16 @@
       background: rgba(0, 243, 255, 0.1);
       border: 1px solid rgba(0, 243, 255, 0.45);
       font-family: 'Orbitron', sans-serif;
-      font-size: 0.74rem;
+      /* 1 行に収める。狭い画面では文字を縮める（幅 100vw - 40px の中に入るように） */
+      white-space: nowrap;
+      font-size: min(0.74rem, calc((100vw - 90px) / 25));
       letter-spacing: 0.18em;
       color: var(--cyan);
       margin-bottom: 20px;
     }
 
     .status-pulse {
+      flex-shrink: 0;
       width: 8px;
       height: 8px;
       border-radius: 50%;
@@ -572,11 +575,16 @@
     }
 
     .hero-title {
-      font-size: clamp(2.2rem, 5.5vw, 3.8rem);
+      white-space: nowrap;
+      font-size: min(clamp(2.2rem, 5.5vw, 3.8rem), calc((100vw - 40px) / 8.1));
       font-weight: 900;
       line-height: 1.2;
       margin-bottom: 24px;
       letter-spacing: -0.01em;
+    }
+
+    @media (max-width: 480px) {
+      .status-pill { letter-spacing: 0.1em; padding: 7px 14px; gap: 8px; }
     }
 
     /* リンク集上部の3Dチルト・プロフィールカード */
