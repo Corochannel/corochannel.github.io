@@ -3943,6 +3943,9 @@
       var PX_PER_CM = 1.9;       // 身長 1cm あたりの基準px（横幅に合わせて全体が縮む場合あり）
       var FADE_DEG = 8;          // 表示範囲の端でフェードする角度
       var WANT_VISIBLE = 3;      // 同時に見せたい体数（少ないほど一体が大きく見える）
+      var WANT_VISIBLE_NARROW = 4; // スマホ幅（600px 以下）で同時に見せる体数
+      var narrowMQ = window.matchMedia('(max-width: 600px)');
+      function wantVisible() { return narrowMQ.matches ? WANT_VISIBLE_NARROW : WANT_VISIBLE; }
       var TILT = 0.2;            // 円盤の奥行き（傾き）
       var PERIOD_S = 40;         // 自動回転で 1 周にかかる秒数
       var PAD = 24;              // 余白（基準px）
@@ -3998,12 +4001,12 @@
       function measure() {
         wmax = 0; hmax = 0;
         items.forEach(function (it) { wmax = Math.max(wmax, it.w); hmax = Math.max(hmax, it.h); });
-        gap = 0.15 * wmax;
+        gap = 0.05 * wmax;
 
         // 表示範囲 VIS（正面からの角度）と半径 R を決める。
         // 範囲内の隣接2体の間隔 g = sin(VIS) - sin(VIS - DA) が「枠の幅＋すき間」以上になるよう R を選ぶ。
         // 同時に見える体数が WANT_VISIBLE を満たす中で、一番大きく表示できる角度を選ぶ。
-        var need = Math.min(N, WANT_VISIBLE);
+        var need = Math.min(N, wantVisible());
         var best = null;
         for (var deg = 20; deg <= 85; deg++) {
           var v = deg * Math.PI / 180;
@@ -4171,7 +4174,7 @@
       window.addEventListener('resize', function () {
         if (resizeQueued) return;
         resizeQueued = true;
-        requestAnimationFrame(function () { resizeQueued = false; layout(); });
+        requestAnimationFrame(function () { resizeQueued = false; measure(); layout(); });
       });
 
       root.hidden = false;
